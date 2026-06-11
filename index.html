@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="gl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Autodeclaración do comedor escolar · Curso 2026/2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf9fc; --card:#ffffff; --ink:#34313f; --muted:#7b768e;
+  --slate:#5c576e; --slate-deep:#46425a;
+  --coral:#e15367; --coral-soft:#fdeef0;
+  --sage:#b6cebe; --sage-soft:#ecf3ee; --sage-deep:#5d7d69;
+  --line:#dedbe8; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+     font-size:15px;line-height:1.55;font-weight:300;padding-bottom:120px}
+b,strong,th,h1,h2,h3,label{font-weight:500}
+
+/* ---------- cabecera ---------- */
+.band{height:6px;display:flex}
+.band span{flex:1}
+.band .c1{background:var(--coral)} .band .c2{background:var(--sage)} .band .c3{background:var(--slate)}
+header.site{background:var(--slate);color:#fff;padding:16px 20px 18px}
+.hwrap{max-width:880px;margin:0 auto}
+.hrow{display:flex;gap:16px;align-items:center}
+.logo-box{background:#fff;border-radius:9px;padding:7px 10px;flex:0 0 auto}
+.logo-box img{display:block;width:96px;height:auto}
+.htext{min-width:0}
+.langtoggle{display:inline-flex;gap:0;border:1px solid rgba(255,255,255,.4);border-radius:8px;overflow:hidden;margin-top:12px}
+.langtoggle button{background:transparent;color:#d7d4e4;border:none;font:inherit;font-size:13px;font-weight:500;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
+.langtoggle button.on{background:#fff;color:var(--slate)}
+.langtoggle button:not(.on):hover{background:rgba(255,255,255,.12);color:#fff}
+header.site h1{font-size:clamp(18px,3vw,24px);line-height:1.18;font-weight:600;letter-spacing:.2px}
+header.site p{color:#d7d4e4;font-size:12.5px;margin-top:5px;font-weight:300}
+.intro{max-width:880px;margin:16px auto 0;padding:0 20px}
+.intro .note{background:var(--sage-soft);border:1px solid var(--sage);border-radius:var(--radius);
+             padding:14px 18px;font-size:13.5px}
+
+/* ---------- pasos ---------- */
+main{max-width:880px;margin:0 auto;padding:8px 20px}
+section.paso{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+             margin-top:22px;overflow:hidden}
+.paso-head{display:flex;gap:14px;align-items:flex-start;padding:18px 20px 4px}
+.badge{flex:0 0 34px;height:34px;border-radius:10px;background:var(--coral);color:#fff;
+       display:grid;place-items:center;font-weight:600;font-size:17px}
+.paso-head h2{font-size:17px;color:var(--slate-deep);padding-top:4px}
+.paso-head .hint{font-size:12.5px;color:var(--muted);margin-top:3px}
+.paso-body{padding:14px 20px 22px 68px}
+@media(max-width:640px){.paso-body{padding-left:20px}}
+
+label.fl{display:block;font-size:12.5px;color:var(--slate-deep);margin-bottom:5px}
+input[type=text],input[type=date],select{
+  width:100%;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;
+  font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .15s}
+input:focus,select:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
+input.num{text-align:right;font-variant-numeric:tabular-nums}
+
+/* fórmula paso 1 */
+.formula{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:8px;align-items:end;margin-top:6px}
+.formula .op{text-align:center;font-size:20px;color:var(--slate);padding-bottom:9px;font-weight:500}
+@media(max-width:640px){.formula{grid-template-columns:1fr}.formula .op{padding:0;text-align:left}}
+.xresult{margin-top:16px;display:flex;justify-content:flex-end;align-items:center;gap:12px;
+         background:var(--coral-soft);border:1px solid var(--coral);border-radius:10px;padding:10px 16px}
+.xresult .lbl{font-size:13px;color:var(--slate-deep)}
+.xresult .val{font-size:20px;font-weight:600;color:var(--coral);font-variant-numeric:tabular-nums}
+
+/* aclaracións desplegables */
+details.aclara{background:var(--sage-soft);border:1px solid var(--sage);border-radius:var(--radius);margin-top:22px;overflow:hidden}
+details.aclara summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;
+  padding:16px 20px;font-weight:500;color:var(--slate-deep);font-size:15px;user-select:none}
+details.aclara summary::-webkit-details-marker{display:none}
+details.aclara summary .chev{flex:0 0 26px;height:26px;border-radius:8px;background:var(--sage-deep);color:#fff;
+  display:grid;place-items:center;font-size:13px;transition:transform .2s}
+details.aclara[open] summary .chev{transform:rotate(90deg)}
+details.aclara .ac-body{padding:0 20px 18px;font-size:13.5px}
+details.aclara .ac-body p{margin-bottom:10px;text-align:justify}
+.caso{background:#fff;border:1px solid var(--line);border-left:3px solid var(--coral);border-radius:8px;
+      padding:10px 14px;margin-top:10px;font-size:13px}
+.caso b.ct{display:block;color:var(--slate-deep);margin-bottom:4px}
+
+/* tabla membros */
+table.membros{width:100%;border-collapse:collapse;margin-top:6px;font-size:13.5px}
+table.membros th{background:var(--slate);color:#fff;text-align:left;padding:8px 9px;font-size:11.5px;
+                 letter-spacing:.4px;text-transform:uppercase;font-weight:500}
+table.membros td{border-bottom:1px solid var(--line);padding:6px 5px;vertical-align:middle}
+table.membros tr:nth-child(even) td{background:#f6f5f9}
+table.membros input,table.membros select{padding:7px 8px;font-size:13.5px;border-width:1px}
+.escolariza{display:flex;align-items:center;justify-content:center}
+.escolariza input{width:19px;height:19px;accent-color:var(--coral);cursor:pointer}
+.del{background:none;border:none;color:var(--muted);font-size:17px;cursor:pointer;padding:4px 8px;border-radius:6px}
+.del:hover{background:var(--coral-soft);color:var(--coral)}
+.add-row{margin-top:12px;background:#fff;border:1.5px solid var(--slate);color:var(--slate-deep);
+         border-radius:9px;padding:8px 16px;font:inherit;font-size:13.5px;font-weight:500;cursor:pointer}
+.add-row:hover{background:var(--slate);color:#fff}
+.counts{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+.count-chip{flex:1;min-width:200px;background:var(--sage-soft);border:1px solid var(--sage);
+            border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.count-chip .lbl{font-size:12.5px;color:var(--slate-deep)}
+.count-chip .val{font-size:20px;font-weight:600;color:var(--sage-deep);font-variant-numeric:tabular-nums}
+.fora{margin-top:16px;display:flex;gap:10px;align-items:flex-start;background:#fff;
+      border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+.fora input{width:19px;height:19px;accent-color:var(--coral);margin-top:1px;flex:0 0 auto;cursor:pointer}
+
+/* paso 3 percápita */
+.percap{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+        background:var(--coral-soft);border:1px solid var(--coral);border-radius:10px;padding:14px 18px}
+.percap .frm{font-size:14px;color:var(--slate-deep)}
+.percap .val{font-size:26px;font-weight:700;color:var(--coral);font-variant-numeric:tabular-nums}
+
+/* paso 4 resultado */
+.tarifas{display:grid;gap:10px;margin-top:6px}
+.tarifa{display:grid;grid-template-columns:86px 1fr 34px;gap:14px;align-items:center;
+        border:1px solid var(--line);border-radius:10px;padding:12px 14px;transition:all .2s}
+.tarifa .precio{text-align:center}
+.tarifa .precio b{display:block;font-size:19px;font-weight:600;color:var(--slate-deep)}
+.tarifa .precio span{font-size:10.5px;color:var(--muted)}
+.tarifa .cond{font-size:12.5px;color:var(--muted)}
+.tarifa .mark{width:26px;height:26px;border:2px solid var(--line);border-radius:7px;
+              display:grid;place-items:center;font-weight:700;color:transparent}
+.tarifa.activa{border-color:var(--coral);background:var(--coral-soft);box-shadow:0 2px 12px rgba(225,83,103,.14)}
+.tarifa.activa .precio b{color:var(--coral)}
+.tarifa.activa .cond{color:var(--ink)}
+.tarifa.activa .mark{border-color:var(--coral);background:var(--coral);color:#fff}
+@media(max-width:560px){.tarifa{grid-template-columns:64px 1fr 30px}}
+
+/* paso 5 */
+.declara{background:#f6f5f9;border:1px solid var(--line);border-radius:10px;padding:14px 16px;
+         font-size:13px;color:var(--slate-deep)}
+.lugar-data{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:16px}
+@media(max-width:560px){.lugar-data{grid-template-columns:1fr}}
+
+/* barra resultado fija */
+.resultbar{position:fixed;left:0;right:0;bottom:0;background:var(--slate-deep);color:#fff;z-index:50;
+           box-shadow:0 -6px 24px rgba(70,66,90,.35)}
+.resultbar .band{height:4px}
+.rwrap{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.rinfo{flex:1;min-width:220px}
+.rinfo .rl{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#bdb8d2}
+.rinfo .rv{font-size:24px;font-weight:700;line-height:1.15}
+.rinfo .rv small{font-size:13px;font-weight:400;color:#d7d4e4}
+.rinfo .rwhy{font-size:11.5px;color:#bdb8d2;margin-top:2px}
+.btn-print{background:var(--coral);color:#fff;border:none;border-radius:11px;padding:13px 26px;
+           font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .12s, box-shadow .12s}
+.btn-print:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(225,83,103,.45)}
+.btn-print:disabled{background:#7b768e;cursor:not-allowed;transform:none;box-shadow:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- responsive / móbil ---------- */
+@media(max-width:680px){
+  body{font-size:14px;padding-bottom:150px}
+  header.site{padding:14px 14px 16px}
+  .logo-box img{width:74px}
+  header.site h1{font-size:clamp(17px,5vw,21px)}
+  header.site p{font-size:11.5px}
+  .intro{padding:0 14px;margin-top:12px}
+  .intro .note{padding:12px 14px;font-size:13px}
+  main{padding:6px 14px}
+  section.paso{margin-top:16px}
+  .paso-head{padding:14px 16px 2px;gap:11px}
+  .paso-head h2{font-size:15.5px}
+  .badge{flex:0 0 30px;height:30px;font-size:15px}
+  .paso-body{padding:12px 16px 18px}
+  .xresult{flex-wrap:wrap;gap:6px}
+  .xresult .val{font-size:18px}
+  .counts{gap:10px}
+  .count-chip{min-width:100%}
+  .percap{gap:8px}
+  .percap .val{font-size:22px}
+  /* táboa de membros: lexible en pantalla estreita */
+  table.membros{font-size:12.5px;min-width:560px}
+  table.membros th{font-size:10.5px;padding:7px 6px}
+  table.membros input,table.membros select{font-size:12.5px;padding:6px 6px}
+  .tarifa{grid-template-columns:58px 1fr 26px;gap:10px;padding:11px 12px}
+  .tarifa .precio b{font-size:16px}
+  .tarifa .cond{font-size:12px}
+  /* barra de resultado: apilada e botón a todo o ancho */
+  .rwrap{padding:10px 14px;gap:10px}
+  .rinfo{min-width:100%}
+  .rinfo .rv{font-size:21px}
+  .btn-print{width:100%;padding:13px 18px}
+  .langtoggle button{padding:7px 16px;font-size:13px}
+}
+@media(max-width:380px){
+  header.site h1{font-size:16px}
+  .hrow{gap:11px}
+  .logo-box img{width:62px}
+}
+
+/* ---------- documento de impresión ---------- */
+#printdoc{display:none}
+@media print{
+  body{background:#fff;padding:0;font-size:11.5pt}
+  body > *:not(#printdoc){display:none!important}
+  #printdoc{display:block;color:#222;font-family:'Lexend',system-ui,sans-serif}
+  @page{size:A4;margin:16mm 15mm}
+  .pd-band{height:4mm;display:flex}
+  .pd-band span{flex:1}
+  .pd-head{display:flex;gap:8mm;align-items:center;border:1pt solid #5c576e;margin-top:4mm}
+  .pd-head img{width:34mm;margin:3mm}
+  .pd-head .pd-tit{background:#5c576e;color:#fff;flex:1;padding:6mm 7mm;align-self:stretch}
+  .pd-head h1{font-size:15pt;line-height:1.25;font-weight:600}
+  .pd-head p{font-size:8.5pt;color:#d7d4e4;margin-top:2mm}
+  .pd-sec{margin-top:6mm}
+  .pd-sec h2{font-size:11pt;color:#46425a;border-bottom:1.2pt solid #e15367;padding-bottom:1.5mm;margin-bottom:3mm}
+  .pd-grid{display:flex;gap:5mm;flex-wrap:wrap}
+  .pd-field{border:0.8pt solid #c9c5d6;border-radius:2mm;padding:2mm 4mm;font-size:10pt}
+  .pd-field .l{font-size:7.5pt;color:#7b768e;display:block;text-transform:uppercase;letter-spacing:.5pt}
+  .pd-field .v{font-weight:600;font-variant-numeric:tabular-nums}
+  table.pd-tab{width:100%;border-collapse:collapse;font-size:9pt;margin-top:1mm}
+  table.pd-tab th{background:#5c576e;color:#fff;padding:1.6mm 2.5mm;text-align:left;font-size:8pt;font-weight:500}
+  table.pd-tab td{border:0.6pt solid #c9c5d6;padding:1.6mm 2.5mm}
+  .pd-result{border:1.4pt solid #e15367;background:#fdeef0;border-radius:2mm;padding:3mm 5mm;
+             display:flex;justify-content:space-between;align-items:center;margin-top:2mm}
+  .pd-result .big{font-size:15pt;font-weight:700;color:#e15367}
+  .pd-tarifa{display:flex;gap:4mm;align-items:center;border:0.8pt solid #c9c5d6;border-radius:2mm;
+             padding:2mm 4mm;margin-top:2mm;font-size:9pt}
+  .pd-tarifa .bx{width:5.5mm;height:5.5mm;border:1.2pt solid #46425a;border-radius:1mm;flex:0 0 auto;
+                 display:grid;place-items:center;font-weight:700;font-size:10pt}
+  .pd-tarifa .pr{width:18mm;font-weight:600;flex:0 0 auto}
+  .pd-tarifa.sel{border:1.4pt solid #e15367;background:#fdeef0}
+  .pd-tarifa.sel .bx{background:#e15367;border-color:#e15367;color:#fff}
+  .pd-decl{font-size:9pt;border:0.6pt solid #c9c5d6;background:#f6f5f9;border-radius:2mm;padding:3mm 4mm;text-align:justify}
+  .pd-fecha{margin-top:4mm;font-size:10pt}
+  .pd-firmas{display:flex;gap:5mm;margin-top:5mm}
+  .pd-firmas div{flex:1;border:0.6pt solid #c9c5d6;height:26mm;padding:2mm 3mm;font-size:8.5pt;color:#46425a}
+  .pd-foot{margin-top:6mm;font-size:7.5pt;color:#7b768e;border-top:0.6pt solid #c9c5d6;padding-top:2mm}
+}
+</style>
+</head>
+<body>
+
+<div class="band"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+<header class="site">
+  <div class="hwrap">
+    <div class="hrow">
+      <div class="logo-box"><img id="logoimg" src="data:image/jpeg;base64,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" alt="Logotipo do centro"></div>
+      <div class="htext">
+        <h1 data-i18n="title">Autodeclaración do prezo do comedor escolar</h1>
+        <p data-i18n="subtitle">Anexo II · Curso 2026/2027 · Consellería de Educación, Ciencia, Universidades e FP</p>
+        <div class="langtoggle" role="group" aria-label="Idioma / Idioma">
+          <button type="button" id="lang-gl" class="on" onclick="setLang('gl')">Galego</button>
+          <button type="button" id="lang-es" onclick="setLang('es')">Castellano</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="intro">
+  <div class="note" data-i18n="intro"><b>Como funciona:</b> cubra os pasos 1 e 2 coa súa declaración da renda de 2025 diante.
+  A aplicación calcula automaticamente a renda per cápita e <b>marca a cota de comedor que lle corresponde</b>.
+  Despois prema «Imprimir o impreso cuberto», asíneno ambos proxenitores e entrégueo no centro.
+  Os datos non saen do seu dispositivo.</div>
+</div>
+
+<main>
+
+<!-- PASO 0 -->
+<section class="paso">
+  <div class="paso-body" style="padding-top:20px">
+    <label class="fl" for="centro" data-i18n="lbl_centro">Centro educativo</label>
+    <input type="text" id="centro" value="CEIP Plurilingüe de Monforte de Lemos" autocomplete="organization">
+  </div>
+</section>
+
+<!-- PASO 1 -->
+<section class="paso">
+  <div class="paso-head"><div class="badge">1</div>
+    <div><h2 data-i18n="p1_h">Renda neta da familia (IRPF 2025)</h2>
+    <div class="hint" data-i18n="p1_hint">Copie os importes da declaración da renda do exercicio 2025. Se os proxenitores declararon por separado, sume as casiñas das dúas declaracións. Pode usar coma ou punto decimal.</div></div>
+  </div>
+  <div class="paso-body">
+    <div class="formula">
+      <div><label class="fl" for="c435" data-i18n="lbl_c435">Casiña 435 · base impoñible xeral</label>
+           <input type="text" inputmode="decimal" class="num" id="c435" placeholder="0,00"></div>
+      <div class="op">+</div>
+      <div><label class="fl" for="c460" data-i18n="lbl_c460">Casiña 460 · base impoñible do aforro</label>
+           <input type="text" inputmode="decimal" class="num" id="c460" placeholder="0,00"></div>
+      <div class="op">−</div>
+      <div><label class="fl" for="c595" data-i18n="lbl_c595">Casiña 595 · cota líquida</label>
+           <input type="text" inputmode="decimal" class="num" id="c595" placeholder="0,00"></div>
+    </div>
+    <div class="xresult"><span class="lbl" data-i18n="lbl_x">Renda neta familiar <b>X</b> =</span><span class="val" id="xval">—</span></div>
+  </div>
+</section>
+
+<!-- Aclaracións (consulta desplegable) -->
+<details class="aclara">
+  <summary><span class="chev">▸</span><span data-i18n="acl_sum">Aclaracións para determinar correctamente a renda anual familiar</span> <span style="font-weight:300;color:var(--muted);font-size:12.5px" data-i18n="acl_hint">(prema para consultar)</span></summary>
+  <div class="ac-body" data-i18n="acl_body">
+    <p>A renda neta per cápita familiar obtense como resultado de realizar os seguintes cálculos en base á
+    declaración da renda do exercicio 2025: <b>1)</b> súmase a base impoñible xeral coa base impoñible do aforro;
+    <b>2)</b> dese resultado réstase a cota líquida resultante da autoliquidación
+    (casiña 435 + casiña 460 − casiña 595). <b>3)</b> O resultado obtido divídese polo número de membros que
+    forman parte da unidade familiar. O concepto de unidade familiar será o definido na normativa do IRPF.</p>
+    <p>Para determinar a renda anual familiar hai que sumar as rendas obtidas por <b>todas as persoas que integran
+    a unidade familiar</b>. Nesta operación poden presentarse varias situacións:</p>
+    <div class="caso"><b class="ct">1 · Ambos proxenitores (ou calquera outro integrante) perciben rendas e teñen a obriga de presentar a declaración anual do IRPF</b>
+    O importe da renda familiar resultará das sumas e restas das casiñas indicadas (435 + 460 − 595), que se obterán
+    <b>de cada declaración</b>, se foron presentadas individualmente, ou ben da <b>declaración conxunta</b>.</div>
+    <div class="caso"><b class="ct">2 · Ambos proxenitores perciben rendas pero só un deles ten a obriga de presentar a declaración</b>
+    A renda familiar resultará das sumas e restas das casiñas indicadas para o membro que presentase declaración do IRPF,
+    máis o importe que resulte para o outro integrante que non presentou declaración. Este, segundo os seus
+    <b>datos fiscais</b>, deberá sumar os importes das casiñas <b>0003</b> (retribucións dinerarias) e <b>0027</b>
+    (intereses) e restar os importes das casiñas <b>0013</b> (cotizacións á Seguridade Social), <b>0596</b>
+    (retencións procedentes do traballo) e <b>0597</b> (retencións procedentes do capital mobiliario), tal e como
+    recolle o artigo 16.2.terceiro do Decreto 132/2013, do 1 de agosto.</div>
+    <div class="caso"><b class="ct">3 · Ambos proxenitores perciben rendas pero non teñen a obriga de presentar declaración, ou non perciben renda ningunha suxeita a tributación do IRPF</b>
+    Nestes supostos, os interesados deberán consignar os seus datos fiscais do mesmo xeito que no especificado no
+    caso anterior para os membros que non presentasen declaración do IRPF
+    (casiñas 0003 + 0027 − 0013 − 0596 − 0597).</div>
+  </div>
+</details>
+
+<!-- PASO 2 -->
+<section class="paso">
+  <div class="paso-head"><div class="badge">2</div>
+    <div><h2 data-i18n="p2_h">Membros da unidade familiar</h2>
+    <div class="hint" data-i18n="p2_hint">Inclúa <b>todos</b> os membros (proxenitores e fillos/as). Marque a columna «Escolarizado/a» nos fillos que cursan 2º ciclo de educación infantil ou ensinanza básica obrigatoria (Educación Primaria ou ESO).</div></div>
+  </div>
+  <div class="paso-body">
+    <div style="overflow-x:auto">
+    <table class="membros" aria-label="Membros da unidade familiar">
+      <thead><tr>
+        <th style="width:130px" data-i18n="th_par">Parentesco</th><th style="width:110px" data-i18n="th_dni">DNI</th>
+        <th data-i18n="th_ape">Apelidos</th><th style="width:130px" data-i18n="th_nom">Nome</th>
+        <th style="width:140px" data-i18n="th_dat">Data de nacemento</th>
+        <th style="width:92px;text-align:center" data-i18n="th_esc">Escolarizado/a*</th><th style="width:36px"></th>
+      </tr></thead>
+      <tbody id="mtbody"></tbody>
+    </table>
+    </div>
+    <button type="button" class="add-row" id="addrow" data-i18n="btn_add">+ Engadir membro</button>
+    <div class="counts">
+      <div class="count-chip"><span class="lbl" data-i18n="lbl_y">Membros da unidade familiar <b>Y</b></span><span class="val" id="yval">0</span></div>
+      <div class="count-chip"><span class="lbl" data-i18n="lbl_nmen">Menores escolarizados (inf. 2º ciclo / básica)</span><span class="val" id="nmen">0</span></div>
+    </div>
+    <label class="fora"><input type="checkbox" id="fora">
+      <span data-i18n="fora">O alumnado está escolarizado, <b>por decisións de índole familiar ou persoal, fóra do centro educativo que lle corresponde</b> (neste caso a cota é sempre de 4,50 €/día, independentemente da renda).</span>
+    </label>
+  </div>
+</section>
+
+<!-- PASO 3 -->
+<section class="paso">
+  <div class="paso-head"><div class="badge">3</div>
+    <div><h2 data-i18n="p3_h">Renda neta per cápita</h2>
+    <div class="hint" data-i18n="p3_hint">Calcúlase automaticamente: X / Y. Este dato determina a cota.</div></div>
+  </div>
+  <div class="paso-body">
+    <div class="percap"><span class="frm" id="pcformula">X / Y =</span><span class="val" id="pcval">—</span></div>
+  </div>
+</section>
+
+<!-- PASO 4 -->
+<section class="paso">
+  <div class="paso-head"><div class="badge">4</div>
+    <div><h2 data-i18n="p4_h">Cota que lle corresponde</h2>
+    <div class="hint" data-i18n="p4_hint">Márcase automaticamente segundo a renda per cápita e o número de menores escolarizados.</div></div>
+  </div>
+  <div class="paso-body">
+    <div class="tarifas" id="tarifas">
+      <div class="tarifa" data-t="0"><div class="precio"><b>0 €</b><span data-i18n="perday">por día de servizo</span></div>
+        <div class="cond" data-i18n="t0">1, 2, 3 ou máis menores escolarizados e renda per cápita <b>ata 7.000,00 €</b>.</div><div class="mark">✗</div></div>
+      <div class="tarifa" data-t="1"><div class="precio"><b>1 €</b><span data-i18n="perday">por día de servizo</span></div>
+        <div class="cond" data-i18n="t1">1 ou 2 menores con renda per cápita <b>de 7.000,01 a 8.000,00 €</b> · ou 3 ou máis menores con renda per cápita <b>desde 7.000,01 €</b> (sen límite superior).</div><div class="mark">✗</div></div>
+      <div class="tarifa" data-t="2.5"><div class="precio"><b>2,50 €</b><span data-i18n="perday">por día de servizo</span></div>
+        <div class="cond" data-i18n="t25">1 ou 2 menores escolarizados con renda per cápita <b>de 8.000,01 a 9.000,00 €</b>.</div><div class="mark">✗</div></div>
+      <div class="tarifa" data-t="4.5"><div class="precio"><b>4,50 €</b><span data-i18n="perday">por día de servizo</span></div>
+        <div class="cond" data-i18n="t45">1 ou 2 menores con renda per cápita <b>desde 9.000,01 €</b> · ou alumnado escolarizado fóra do centro que lle corresponde.</div><div class="mark">✗</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASO 5 -->
+<section class="paso">
+  <div class="paso-head"><div class="badge">5</div>
+    <div><h2 data-i18n="p5_h">Declaración, lugar e data</h2>
+    <div class="hint" data-i18n="p5_hint">As sinaturas fanse a man no papel impreso.</div></div>
+  </div>
+  <div class="paso-body">
+    <div class="declara" data-i18n="declara">Declaramos baixo xuramento ser certos os datos consignados <b style="text-decoration:underline">E AUTORIZAMOS</b> á consellería a
+    consultar os datos de carácter persoal, de residencia e de renda que se precisen, a través da Plataforma de
+    Intermediación de Datos e da Axencia Estatal de Administración Tributaria da Administración Xeral do Estado.
+    <div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">SERÁ IMPRESCINDIBLE A SINATURA DE TODOS OS MEMBROS DA UNIDADE FAMILIAR MAIORES DE IDADE</div></div>
+    <div class="lugar-data">
+      <div><label class="fl" for="lugar" data-i18n="lbl_lugar">Localidade</label><input type="text" id="lugar" placeholder="p. ex. Vigo"></div>
+      <div><label class="fl" for="data" data-i18n="lbl_data">Data</label><input type="date" id="data"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- barra de resultado -->
+<div class="resultbar" role="status" aria-live="polite">
+  <div class="band"><span class="c1"></span><span class="c2"></span><span class="c3"></span></div>
+  <div class="rwrap">
+    <div class="rinfo">
+      <div class="rl" data-i18n="rl">Cota de comedor</div>
+      <div class="rv" id="rquota">—</div>
+      <div class="rwhy" id="rwhy">Cubra os pasos 1 e 2 para coñecer a cota.</div>
+    </div>
+    <button class="btn-print" id="btnprint" disabled data-i18n="btn_print">Imprimir o impreso cuberto</button>
+  </div>
+</div>
+
+<!-- documento imprimible -->
+<div id="printdoc" aria-hidden="true"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+
+/* ===================== I18N ===================== */
+const I18N = {
+ gl:{
+  title:"Autodeclaración do prezo do comedor escolar",
+  subtitle:"Anexo II · Curso 2026/2027 · Consellería de Educación, Ciencia, Universidades e FP",
+  intro:'<b>Como funciona:</b> cubra os pasos 1 e 2 coa súa declaración da renda de 2025 diante. A aplicación calcula automaticamente a renda per cápita e <b>marca a cota de comedor que lle corresponde</b>. Despois prema «Imprimir o impreso cuberto», asíneno ambos proxenitores e entrégueo no centro. Os datos non saen do seu dispositivo.',
+  lbl_centro:"Centro educativo",
+  p1_h:"Renda neta da familia (IRPF 2025)",
+  p1_hint:"Copie os importes da declaración da renda do exercicio 2025. Se os proxenitores declararon por separado, sume as casiñas das dúas declaracións. Pode usar coma ou punto decimal.",
+  lbl_c435:"Casiña 435 · base impoñible xeral",
+  lbl_c460:"Casiña 460 · base impoñible do aforro",
+  lbl_c595:"Casiña 595 · cota líquida",
+  lbl_x:"Renda neta familiar <b>X</b> =",
+  acl_sum:"Aclaracións para determinar correctamente a renda anual familiar",
+  acl_hint:"(prema para consultar)",
+  acl_body:'<p>A renda neta per cápita familiar obtense como resultado de realizar os seguintes cálculos en base á declaración da renda do exercicio 2025: <b>1)</b> súmase a base impoñible xeral coa base impoñible do aforro; <b>2)</b> dese resultado réstase a cota líquida resultante da autoliquidación (casiña 435 + casiña 460 − casiña 595). <b>3)</b> O resultado obtido divídese polo número de membros que forman parte da unidade familiar. O concepto de unidade familiar será o definido na normativa do IRPF.</p><p>Para determinar a renda anual familiar hai que sumar as rendas obtidas por <b>todas as persoas que integran a unidade familiar</b>. Nesta operación poden presentarse varias situacións:</p><div class="caso"><b class="ct">1 · Ambos proxenitores (ou calquera outro integrante) perciben rendas e teñen a obriga de presentar a declaración anual do IRPF</b>O importe da renda familiar resultará das sumas e restas das casiñas indicadas (435 + 460 − 595), que se obterán <b>de cada declaración</b>, se foron presentadas individualmente, ou ben da <b>declaración conxunta</b>.</div><div class="caso"><b class="ct">2 · Ambos proxenitores perciben rendas pero só un deles ten a obriga de presentar a declaración</b>A renda familiar resultará das sumas e restas das casiñas indicadas para o membro que presentase declaración do IRPF, máis o importe que resulte para o outro integrante que non presentou declaración. Este, segundo os seus <b>datos fiscais</b>, deberá sumar os importes das casiñas <b>0003</b> (retribucións dinerarias) e <b>0027</b> (intereses) e restar os importes das casiñas <b>0013</b> (cotizacións á Seguridade Social), <b>0596</b> (retencións procedentes do traballo) e <b>0597</b> (retencións procedentes do capital mobiliario), tal e como recolle o artigo 16.2.terceiro do Decreto 132/2013, do 1 de agosto.</div><div class="caso"><b class="ct">3 · Ambos proxenitores perciben rendas pero non teñen a obriga de presentar declaración, ou non perciben renda ningunha suxeita a tributación do IRPF</b>Nestes supostos, os interesados deberán consignar os seus datos fiscais do mesmo xeito que no especificado no caso anterior para os membros que non presentasen declaración do IRPF (casiñas 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"Membros da unidade familiar",
+  p2_hint:'Inclúa <b>todos</b> os membros (proxenitores e fillos/as). Marque a columna «Escolarizado/a» nos fillos que cursan 2º ciclo de educación infantil ou ensinanza básica obrigatoria (Educación Primaria ou ESO).',
+  th_par:"Parentesco", th_dni:"DNI", th_ape:"Apelidos", th_nom:"Nome", th_dat:"Data de nacemento", th_esc:"Escolarizado/a*",
+  btn_add:"+ Engadir membro",
+  lbl_y:"Membros da unidade familiar <b>Y</b>",
+  lbl_nmen:"Menores escolarizados (inf. 2º ciclo / básica)",
+  fora:'O alumnado está escolarizado, <b>por decisións de índole familiar ou persoal, fóra do centro educativo que lle corresponde</b> (neste caso a cota é sempre de 4,50 €/día, independentemente da renda).',
+  p3_h:"Renda neta per cápita",
+  p3_hint:"Calcúlase automaticamente: X / Y. Este dato determina a cota.",
+  p4_h:"Cota que lle corresponde",
+  p4_hint:"Márcase automaticamente segundo a renda per cápita e o número de menores escolarizados.",
+  perday:"por día de servizo",
+  t0:'1, 2, 3 ou máis menores escolarizados e renda per cápita <b>ata 7.000,00 €</b>.',
+  t1:'1 ou 2 menores con renda per cápita <b>de 7.000,01 a 8.000,00 €</b> · ou 3 ou máis menores con renda per cápita <b>desde 7.000,01 €</b> (sen límite superior).',
+  t25:'1 ou 2 menores escolarizados con renda per cápita <b>de 8.000,01 a 9.000,00 €</b>.',
+  t45:'1 ou 2 menores con renda per cápita <b>desde 9.000,01 €</b> · ou alumnado escolarizado fóra do centro que lle corresponde.',
+  p5_h:"Declaración, lugar e data",
+  p5_hint:"As sinaturas fanse a man no papel impreso.",
+  declara:'Declaramos baixo xuramento ser certos os datos consignados <b style="text-decoration:underline">E AUTORIZAMOS</b> á consellería a consultar os datos de carácter persoal, de residencia e de renda que se precisen, a través da Plataforma de Intermediación de Datos e da Axencia Estatal de Administración Tributaria da Administración Xeral do Estado.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">SERÁ IMPRESCINDIBLE A SINATURA DE TODOS OS MEMBROS DA UNIDADE FAMILIAR MAIORES DE IDADE</div>',
+  lbl_lugar:"Localidade", lbl_data:"Data",
+  rl:"Cota de comedor", btn_print:"Imprimir o impreso cuberto",
+  // dinámicos
+  ph_lugar:"p. ex. Vigo", ph_ape:"Apelidos", ph_nom:"Nome", ph_esc_title:"Cursa inf. 2º ciclo ou ensinanza básica",
+  opt_prox:"Proxenitor/a", opt_fillo:"Fillo/a", del_title:"Eliminar membro",
+  quota_unit:"/ día de servizo",
+  msg_fill:"Cubra os pasos 1 e 2 para coñecer a cota.",
+  msg_esc:"Marque «Escolarizado/a» en polo menos un fillo/a para determinar a cota.",
+  why_fora:"Alumnado escolarizado fóra do centro que lle corresponde",
+  why0:(m)=>`Renda per cápita ata 7.000,00 € con ${m} menor${m>1?'es':''} escolarizado${m>1?'s':''}`,
+  why1b:"3 ou máis menores escolarizados con renda per cápita desde 7.000,01 €",
+  why1:"Renda per cápita de 7.000,01 a 8.000,00 €",
+  why25:"Renda per cápita de 8.000,01 a 9.000,00 €",
+  why45:"Renda per cápita desde 9.000,01 €",
+  months:['xaneiro','febreiro','marzo','abril','maio','xuño','xullo','agosto','setembro','outubro','novembro','decembro'],
+  dateLoc:'gl-ES',
+  pd_title:"AUTODECLARACIÓN DO PREZO DO COMEDOR ESCOLAR",
+  pd_centro:"Centro educativo",
+  pd_A:"A · Renda neta IRPF 2025",
+  pd_A_txt:'A renda neta familiar (X) calculouse conforme á fórmula oficial <b>casiña 435 + casiña 460 − casiña 595</b> da declaración do IRPF do exercicio 2025. <i>Os importes non se consignan neste impreso por protección de datos de carácter persoal.</i>',
+  pd_B:(y)=>`B · Membros da unidade familiar (Y = ${y})`,
+  pd_foot_esc:(m)=>`* Cursa 2º ciclo de educación infantil ou ensinanza básica obrigatoria. Menores escolarizados: ${m}.`,
+  pd_C:"C · Renda neta per cápita familiar",
+  pd_C_txt:(y)=>`A renda neta per cápita (X / Y) calculouse dividindo a renda neta familiar entre os <b>${y}</b> membros da unidade familiar. O resultado atópase no tramo correspondente á casiña marcada no apartado D.`,
+  pd_D:"D · Autodeclaración — aboamento por día de servizo",
+  pd_fora:'<b>Declárase</b> que o alumnado está escolarizado, por decisións de índole familiar ou persoal, fóra do centro educativo que lle corresponde.',
+  pd_decl:'Declaramos baixo xuramento ser certos os datos consignados <b style="text-decoration:underline">E AUTORIZAMOS</b> á consellería a consultar os datos de carácter persoal, de residencia e de renda que se precisen, a través da Plataforma de Intermediación de Datos e da Axencia Estatal de Administración Tributaria da Administración Xeral do Estado.',
+  pd_imprescindible:"SERÁ IMPRESCINDIBLE A SINATURA DE TODOS OS MEMBROS DA UNIDADE FAMILIAR MAIORES DE IDADE",
+  pd_en:"En", pd_a:"a", pd_de:"de",
+  pd_firma_prox:"Sinatura do proxenitor/a:",
+  pd_firma_fillos:"Sinatura dos fillos/as maiores de idade:",
+  pd_foot:"Anexo II · Modelo de autodeclaración e especificacións · Renda do exercicio 2025 · Documento cuberto coa aplicación do centro",
+  pd_T:[{p:'0 €',c:'Renda per cápita ata 7.000,00 € (1, 2, 3 ou máis menores escolarizados)'},
+        {p:'1 €',c:'1–2 menores: per cápita de 7.000,01 a 8.000,00 € · 3+ menores: desde 7.000,01 €'},
+        {p:'2,50 €',c:'1–2 menores escolarizados: per cápita de 8.000,01 a 9.000,00 €'},
+        {p:'4,50 €',c:'1–2 menores: per cápita desde 9.000,01 € · ou escolarización fóra do centro que corresponde'}]
+ },
+ es:{
+  title:"Autodeclaración del precio del comedor escolar",
+  subtitle:"Anexo II · Curso 2026/2027 · Consellería de Educación, Ciencia, Universidades y FP",
+  intro:'<b>Cómo funciona:</b> rellene los pasos 1 y 2 con su declaración de la renta de 2025 delante. La aplicación calcula automáticamente la renta per cápita y <b>marca la cuota de comedor que le corresponde</b>. Después pulse «Imprimir el impreso cumplimentado», fírmenlo ambos progenitores y entréguelo en el centro. Los datos no salen de su dispositivo.',
+  lbl_centro:"Centro educativo",
+  p1_h:"Renta neta de la familia (IRPF 2025)",
+  p1_hint:"Copie los importes de la declaración de la renta del ejercicio 2025. Si los progenitores declararon por separado, sume las casillas de las dos declaraciones. Puede usar coma o punto decimal.",
+  lbl_c435:"Casilla 435 · base imponible general",
+  lbl_c460:"Casilla 460 · base imponible del ahorro",
+  lbl_c595:"Casilla 595 · cuota líquida",
+  lbl_x:"Renta neta familiar <b>X</b> =",
+  acl_sum:"Aclaraciones para determinar correctamente la renta anual familiar",
+  acl_hint:"(pulse para consultar)",
+  acl_body:'<p>La renta neta per cápita familiar se obtiene como resultado de realizar los siguientes cálculos en base a la declaración de la renta del ejercicio 2025: <b>1)</b> se suma la base imponible general con la base imponible del ahorro; <b>2)</b> de ese resultado se resta la cuota líquida resultante de la autoliquidación (casilla 435 + casilla 460 − casilla 595). <b>3)</b> El resultado obtenido se divide por el número de miembros que forman parte de la unidad familiar. El concepto de unidad familiar será el definido en la normativa del IRPF.</p><p>Para determinar la renta anual familiar hay que sumar las rentas obtenidas por <b>todas las personas que integran la unidad familiar</b>. En esta operación pueden presentarse varias situaciones:</p><div class="caso"><b class="ct">1 · Ambos progenitores (o cualquier otro integrante) perciben rentas y tienen la obligación de presentar la declaración anual del IRPF</b>El importe de la renta familiar resultará de las sumas y restas de las casillas indicadas (435 + 460 − 595), que se obtendrán <b>de cada declaración</b>, si se presentaron individualmente, o bien de la <b>declaración conjunta</b>.</div><div class="caso"><b class="ct">2 · Ambos progenitores perciben rentas pero solo uno de ellos tiene la obligación de presentar la declaración</b>La renta familiar resultará de las sumas y restas de las casillas indicadas para el miembro que presentase declaración del IRPF, más el importe que resulte para el otro integrante que no presentó declaración. Este, según sus <b>datos fiscales</b>, deberá sumar los importes de las casillas <b>0003</b> (retribuciones dinerarias) y <b>0027</b> (intereses) y restar los importes de las casillas <b>0013</b> (cotizaciones a la Seguridad Social), <b>0596</b> (retenciones procedentes del trabajo) y <b>0597</b> (retenciones procedentes del capital mobiliario), tal y como recoge el artículo 16.2.tercero del Decreto 132/2013, de 1 de agosto.</div><div class="caso"><b class="ct">3 · Ambos progenitores perciben rentas pero no tienen la obligación de presentar declaración, o no perciben renta alguna sujeta a tributación del IRPF</b>En estos supuestos, los interesados deberán consignar sus datos fiscales del mismo modo que en lo especificado en el caso anterior para los miembros que no presentasen declaración del IRPF (casillas 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"Miembros de la unidad familiar",
+  p2_hint:'Incluya <b>todos</b> los miembros (progenitores e hijos/as). Marque la columna «Escolarizado/a» en los hijos que cursan 2º ciclo de educación infantil o enseñanza básica obligatoria (Educación Primaria o ESO).',
+  th_par:"Parentesco", th_dni:"DNI", th_ape:"Apellidos", th_nom:"Nombre", th_dat:"Fecha de nacimiento", th_esc:"Escolarizado/a*",
+  btn_add:"+ Añadir miembro",
+  lbl_y:"Miembros de la unidad familiar <b>Y</b>",
+  lbl_nmen:"Menores escolarizados (inf. 2º ciclo / básica)",
+  fora:'El alumnado está escolarizado, <b>por decisiones de índole familiar o personal, fuera del centro educativo que le corresponde</b> (en este caso la cuota es siempre de 4,50 €/día, independientemente de la renta).',
+  p3_h:"Renta neta per cápita",
+  p3_hint:"Se calcula automáticamente: X / Y. Este dato determina la cuota.",
+  p4_h:"Cuota que le corresponde",
+  p4_hint:"Se marca automáticamente según la renta per cápita y el número de menores escolarizados.",
+  perday:"por día de servicio",
+  t0:'1, 2, 3 o más menores escolarizados y renta per cápita <b>hasta 7.000,00 €</b>.',
+  t1:'1 o 2 menores con renta per cápita <b>de 7.000,01 a 8.000,00 €</b> · o 3 o más menores con renta per cápita <b>desde 7.000,01 €</b> (sin límite superior).',
+  t25:'1 o 2 menores escolarizados con renta per cápita <b>de 8.000,01 a 9.000,00 €</b>.',
+  t45:'1 o 2 menores con renta per cápita <b>desde 9.000,01 €</b> · o alumnado escolarizado fuera del centro que le corresponde.',
+  p5_h:"Declaración, lugar y fecha",
+  p5_hint:"Las firmas se hacen a mano en el papel impreso.",
+  declara:'Declaramos bajo juramento ser ciertos los datos consignados <b style="text-decoration:underline">Y AUTORIZAMOS</b> a la consellería a consultar los datos de carácter personal, de residencia y de renta que se precisen, a través de la Plataforma de Intermediación de Datos y de la Agencia Estatal de Administración Tributaria de la Administración General del Estado.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">SERÁ IMPRESCINDIBLE LA FIRMA DE TODOS LOS MIEMBROS DE LA UNIDAD FAMILIAR MAYORES DE EDAD</div>',
+  lbl_lugar:"Localidad", lbl_data:"Fecha",
+  rl:"Cuota de comedor", btn_print:"Imprimir el impreso cumplimentado",
+  ph_lugar:"p. ej. Vigo", ph_ape:"Apellidos", ph_nom:"Nombre", ph_esc_title:"Cursa inf. 2º ciclo o enseñanza básica",
+  opt_prox:"Progenitor/a", opt_fillo:"Hijo/a", del_title:"Eliminar miembro",
+  quota_unit:"/ día de servicio",
+  msg_fill:"Rellene los pasos 1 y 2 para conocer la cuota.",
+  msg_esc:"Marque «Escolarizado/a» en al menos un hijo/a para determinar la cuota.",
+  why_fora:"Alumnado escolarizado fuera del centro que le corresponde",
+  why0:(m)=>`Renta per cápita hasta 7.000,00 € con ${m} menor${m>1?'es':''} escolarizado${m>1?'s':''}`,
+  why1b:"3 o más menores escolarizados con renta per cápita desde 7.000,01 €",
+  why1:"Renta per cápita de 7.000,01 a 8.000,00 €",
+  why25:"Renta per cápita de 8.000,01 a 9.000,00 €",
+  why45:"Renta per cápita desde 9.000,01 €",
+  months:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+  dateLoc:'es-ES',
+  pd_title:"AUTODECLARACIÓN DEL PRECIO DEL COMEDOR ESCOLAR",
+  pd_centro:"Centro educativo",
+  pd_A:"A · Renta neta IRPF 2025",
+  pd_A_txt:'La renta neta familiar (X) se calculó conforme a la fórmula oficial <b>casilla 435 + casilla 460 − casilla 595</b> de la declaración del IRPF del ejercicio 2025. <i>Los importes no se consignan en este impreso por protección de datos de carácter personal.</i>',
+  pd_B:(y)=>`B · Miembros de la unidad familiar (Y = ${y})`,
+  pd_foot_esc:(m)=>`* Cursa 2º ciclo de educación infantil o enseñanza básica obligatoria. Menores escolarizados: ${m}.`,
+  pd_C:"C · Renta neta per cápita familiar",
+  pd_C_txt:(y)=>`La renta neta per cápita (X / Y) se calculó dividiendo la renta neta familiar entre los <b>${y}</b> miembros de la unidad familiar. El resultado se encuentra en el tramo correspondiente a la casilla marcada en el apartado D.`,
+  pd_D:"D · Autodeclaración — abono por día de servicio",
+  pd_fora:'<b>Se declara</b> que el alumnado está escolarizado, por decisiones de índole familiar o personal, fuera del centro educativo que le corresponde.',
+  pd_decl:'Declaramos bajo juramento ser ciertos los datos consignados <b style="text-decoration:underline">Y AUTORIZAMOS</b> a la consellería a consultar los datos de carácter personal, de residencia y de renta que se precisen, a través de la Plataforma de Intermediación de Datos y de la Agencia Estatal de Administración Tributaria de la Administración General del Estado.',
+  pd_imprescindible:"SERÁ IMPRESCINDIBLE LA FIRMA DE TODOS LOS MIEMBROS DE LA UNIDAD FAMILIAR MAYORES DE EDAD",
+  pd_en:"En", pd_a:"a", pd_de:"de",
+  pd_firma_prox:"Firma del progenitor/a:",
+  pd_firma_fillos:"Firma de los hijos/as mayores de edad:",
+  pd_foot:"Anexo II · Modelo de autodeclaración y especificaciones · Renta del ejercicio 2025 · Documento cumplimentado con la aplicación del centro",
+  pd_T:[{p:'0 €',c:'Renta per cápita hasta 7.000,00 € (1, 2, 3 o más menores escolarizados)'},
+        {p:'1 €',c:'1–2 menores: per cápita de 7.000,01 a 8.000,00 € · 3+ menores: desde 7.000,01 €'},
+        {p:'2,50 €',c:'1–2 menores escolarizados: per cápita de 8.000,01 a 9.000,00 €'},
+        {p:'4,50 €',c:'1–2 menores: per cápita desde 9.000,01 € · o escolarización fuera del centro que corresponde'}]
+ }
+};
+let LANG = 'gl';
+const t = k => I18N[LANG][k];
+
+window.setLang = function(l){
+  if(!I18N[l]) return;
+  LANG = l;
+  document.documentElement.lang = (l==='gl'?'gl':'es');
+  $('lang-gl').classList.toggle('on', l==='gl');
+  $('lang-es').classList.toggle('on', l==='es');
+  // textos estáticos
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(I18N[l][key]!=null) el.innerHTML = I18N[l][key];
+  });
+  // placeholders e elementos dinámicos
+  $('lugar').placeholder = t('ph_lugar');
+  document.querySelectorAll('#mtbody tr').forEach(localizeRow);
+  if(typeof calc === 'function') calc();
+};
+
+function localizeRow(tr){
+  const sel = tr.querySelector('.m-par');
+  const wasFillo = sel.value === sel.options[1].value;
+  sel.options[0].textContent = t('opt_prox');
+  sel.options[1].textContent = t('opt_fillo');
+  sel.options[0].value = t('opt_prox');
+  sel.options[1].value = t('opt_fillo');
+  sel.value = wasFillo ? t('opt_fillo') : t('opt_prox');
+  tr.querySelector('.m-ape').placeholder = t('ph_ape');
+  tr.querySelector('.m-nom').placeholder = t('ph_nom');
+  tr.querySelector('.m-esc').title = t('ph_esc_title');
+  tr.querySelector('.del').title = t('del_title');
+  tr.querySelector('.del').setAttribute('aria-label', t('del_title'));
+}
+/* =================== fin I18N =================== */
+
+const fmt = n => {
+  const neg = n < 0; n = Math.abs(n);
+  const [i,d] = n.toFixed(2).split('.');
+  return (neg?'−':'') + i.replace(/\B(?=(\d{3})+(?!\d))/g,'.') + ',' + d;
+};
+const parseNum = s => {
+  if(!s) return 0;
+  s = String(s).trim().replace(/\s|€/g,'');
+  if(s.includes(',')){ s = s.replace(/\./g,'').replace(',','.'); }
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s)){ s = s.replace(/\./g,''); } // puntos de millares
+  const v = parseFloat(s);
+  return isNaN(v) ? 0 : v;
+};
+
+/* ---- membros ---- */
+const tbody = $('mtbody');
+function row(isFillo){
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td><select class="m-par">
+        <option${!isFillo?' selected':''}>${t('opt_prox')}</option>
+        <option${isFillo?' selected':''}>${t('opt_fillo')}</option></select></td>
+    <td><input type="text" class="m-dni" autocomplete="off" placeholder="00000000X"></td>
+    <td><input type="text" class="m-ape" placeholder="${t('ph_ape')}"></td>
+    <td><input type="text" class="m-nom" placeholder="${t('ph_nom')}"></td>
+    <td><input type="date" class="m-dat"></td>
+    <td class="escolariza"><input type="checkbox" class="m-esc" title="${t('ph_esc_title')}" ${isFillo?'':'disabled'}></td>
+    <td><button type="button" class="del" title="${t('del_title')}" aria-label="${t('del_title')}">✕</button></td>`;
+  const sel = tr.querySelector('.m-par');
+  sel.options[0].value = t('opt_prox'); sel.options[1].value = t('opt_fillo');
+  sel.value = isFillo ? t('opt_fillo') : t('opt_prox');
+  tr.querySelector('.del').addEventListener('click', ()=>{ tr.remove(); calc(); });
+  sel.addEventListener('change', e=>{
+    const esc = tr.querySelector('.m-esc');
+    if(e.target.value===t('opt_fillo')){ esc.disabled=false; } else { esc.disabled=true; esc.checked=false; }
+    calc();
+  });
+  tr.addEventListener('input', calc);
+  tbody.appendChild(tr);
+}
+row(false); row(false); row(true);
+tbody.querySelector('tr:last-child .m-esc').checked = true;
+$('addrow').addEventListener('click', ()=>{ row(true); calc(); });
+
+/* ---- cálculo ---- */
+let state = null;
+function tarifa(pc, men, fora){
+  if(fora) return {t:4.5, why:t('why_fora')};
+  if(men < 1) return null;
+  if(pc <= 7000) return {t:0, why:t('why0')(men)};
+  if(men >= 3) return {t:1, why:t('why1b')};
+  if(pc <= 8000) return {t:1, why:t('why1')};
+  if(pc <= 9000) return {t:2.5, why:t('why25')};
+  return {t:4.5, why:t('why45')};
+}
+function calc(){
+  const c435 = parseNum($('c435').value), c460 = parseNum($('c460').value),
+        c595 = parseNum($('c595').value);
+  const filledX = $('c435').value.trim()!=='' || $('c460').value.trim()!=='' ||
+                  $('c595').value.trim()!=='';
+  const X = c435 + c460 - c595;
+  $('xval').textContent = filledX ? fmt(X)+' €' : '—';
+
+  const rows = [...tbody.querySelectorAll('tr')];
+  const Y = rows.length;
+  const men = rows.filter(r=>r.querySelector('.m-esc').checked).length;
+  $('yval').textContent = Y;
+  $('nmen').textContent = men;
+
+  const fora = $('fora').checked;
+  const pc = Y>0 ? X/Y : 0;
+  const okPC = filledX && Y>0;
+  $('pcformula').textContent = okPC ? `${fmt(X)} € / ${Y} =` : 'X / Y =';
+  $('pcval').textContent = okPC ? fmt(pc)+' €/ano' : '—';
+
+  const res = okPC ? tarifa(pc, men, fora) : (fora ? tarifa(0,0,true) : null);
+  document.querySelectorAll('.tarifa').forEach(el=>{
+    el.classList.toggle('activa', !!res && parseFloat(el.dataset.t)===res.t);
+  });
+
+  if(res && (okPC || fora)){
+    $('rquota').innerHTML = fmt(res.t)+' € <small>'+t('quota_unit')+'</small>';
+    $('rwhy').textContent = res.why + '.';
+    $('btnprint').disabled = false;
+    state = {X, Y, men, pc, fora, res, filledX, c435, c460, c595};
+  } else {
+    $('rquota').textContent = '—';
+    $('rwhy').textContent = (men<1 && okPC) ? t('msg_esc') : t('msg_fill');
+    $('btnprint').disabled = true;
+    state = null;
+  }
+}
+['c435','c460','c595','centro','lugar','data'].forEach(id=>$(id).addEventListener('input', calc));
+$('fora').addEventListener('change', calc);
+
+/* data por defecto: hoxe */
+$('data').value = new Date().toISOString().slice(0,10);
+
+/* ---- impresión ---- */
+const esc = s => String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildPrint(){
+  if(!state) return;
+  const logo = $('logoimg').src;
+  const rows = [...tbody.querySelectorAll('tr')].map(r=>({
+    par: r.querySelector('.m-par').value, dni: r.querySelector('.m-dni').value,
+    ape: r.querySelector('.m-ape').value, nom: r.querySelector('.m-nom').value,
+    dat: r.querySelector('.m-dat').value, escx: r.querySelector('.m-esc').checked
+  }));
+  const MESES = t('months');
+  let dataStr = LANG==='es' ? '____ de ________ de 2026' : '____ de ________ de 2026';
+  if($('data').value){
+    const d = new Date($('data').value+'T12:00:00');
+    dataStr = `${d.getDate()} ${t('pd_de')} ${MESES[d.getMonth()]} ${t('pd_de')} ${d.getFullYear()}`;
+  }
+  const T = t('pd_T').map((x,i)=>({t:[0,1,2.5,4.5][i], p:x.p, c:x.c}));
+  $('printdoc').innerHTML = `
+  <div class="pd-band"><span style="background:#e15367"></span><span style="background:#b6cebe"></span><span style="background:#5c576e"></span></div>
+  <div class="pd-head">
+    <img src="${logo}" alt="">
+    <div class="pd-tit"><h1>${t('pd_title')}</h1>
+    <p>${t('subtitle')}</p></div>
+  </div>
+
+  <div class="pd-sec">
+    <div class="pd-grid">
+      <div class="pd-field" style="flex:1"><span class="l">${t('pd_centro')}</span><span class="v">${esc($('centro').value)||'&nbsp;'}</span></div>
+    </div>
+  </div>
+
+  <div class="pd-sec"><h2>${t('pd_A')}</h2>
+    <p style="font-size:9pt;text-align:justify">${t('pd_A_txt')}</p>
+  </div>
+
+  <div class="pd-sec"><h2>${t('pd_B')(state.Y)}</h2>
+    <table class="pd-tab"><thead><tr>
+      <th>${t('th_par')}</th><th>${t('th_dni')}</th><th>${t('th_ape')}</th><th>${t('th_nom')}</th><th>${t('th_dat')}</th><th>${t('th_esc')}</th>
+    </tr></thead><tbody>
+    ${rows.map(r=>`<tr><td>${esc(r.par)}</td><td>${esc(r.dni)}</td><td>${esc(r.ape)}</td><td>${esc(r.nom)}</td>
+      <td>${r.dat ? new Date(r.dat+'T12:00:00').toLocaleDateString(t('dateLoc')) : ''}</td>
+      <td style="text-align:center">${r.escx?'✗':''}</td></tr>`).join('')}
+    </tbody></table>
+    <p style="font-size:7.5pt;color:#7b768e;margin-top:1mm">${t('pd_foot_esc')(state.men)}</p>
+  </div>
+
+  <div class="pd-sec"><h2>${t('pd_C')}</h2>
+    <p style="font-size:9pt;text-align:justify">${t('pd_C_txt')(state.Y)}</p>
+  </div>
+
+  <div class="pd-sec"><h2>${t('pd_D')}</h2>
+    ${T.map(x=>`<div class="pd-tarifa${x.t===state.res.t?' sel':''}">
+       <div class="bx">${x.t===state.res.t?'✗':''}</div><div class="pr">${x.p}</div><div>${x.c}</div></div>`).join('')}
+    ${state.fora?'<p style="font-size:8.5pt;margin-top:2mm">'+t('pd_fora')+'</p>':''}
+  </div>
+
+  <div class="pd-sec">
+    <div class="pd-decl">${t('pd_decl')}
+    <div style="margin-top:2.5mm;text-align:center;font-weight:600;color:#e15367">${t('pd_imprescindible')}</div></div>
+    <div class="pd-fecha">${t('pd_en')} <b>${esc($('lugar').value)||'________________'}</b>, ${t('pd_a')} ${dataStr}.</div>
+    <div class="pd-firmas">
+      <div>${t('pd_firma_prox')}</div>
+      <div>${t('pd_firma_prox')}</div>
+      <div>${t('pd_firma_fillos')}</div>
+    </div>
+  </div>
+  <div class="pd-foot">${t('pd_foot')}</div>`;
+}
+$('btnprint').addEventListener('click', ()=>{ buildPrint(); window.print(); });
+calc();
+})();
+</script>
+</body>
+</html>
