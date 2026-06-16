@@ -58,6 +58,11 @@ input[type=text],input[type=date],select{
   font:inherit;font-size:15px;background:#fff;color:var(--ink);transition:border-color .15s}
 input:focus,select:focus{outline:2px solid var(--coral);outline-offset:1px;border-color:var(--coral)}
 input.num{text-align:right;font-variant-numeric:tabular-nums}
+.alumno-row{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:16px;
+  background:var(--coral-soft);border:1px solid var(--coral);border-radius:var(--radius);padding:14px 16px}
+.alumno-row label.fl{color:var(--coral);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.alumno-row input{font-size:16px;font-weight:500}
+@media(max-width:560px){.alumno-row{grid-template-columns:1fr}}
 
 /* fórmula paso 1 */
 .formula{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;gap:8px;align-items:end;margin-top:6px}
@@ -193,41 +198,51 @@ table.membros input,table.membros select{padding:7px 8px;font-size:13.5px;border
 /* ---------- documento de impresión ---------- */
 #printdoc{display:none}
 @media print{
-  body{background:#fff;padding:0;font-size:11.5pt}
+  body{background:#fff;padding:0;font-size:10pt}
   body > *:not(#printdoc){display:none!important}
   #printdoc{display:block;color:#222;font-family:'Lexend',system-ui,sans-serif}
-  @page{size:A4;margin:16mm 15mm}
-  .pd-band{height:4mm;display:flex}
+  @page{size:A4;margin:10mm 12mm}
+  .pd-band{height:3mm;display:flex}
   .pd-band span{flex:1}
-  .pd-head{display:flex;gap:8mm;align-items:center;border:1pt solid #5c576e;margin-top:4mm}
-  .pd-head img{width:34mm;margin:3mm}
-  .pd-head .pd-tit{background:#5c576e;color:#fff;flex:1;padding:6mm 7mm;align-self:stretch}
-  .pd-head h1{font-size:15pt;line-height:1.25;font-weight:600}
-  .pd-head p{font-size:8.5pt;color:#d7d4e4;margin-top:2mm}
-  .pd-sec{margin-top:6mm}
-  .pd-sec h2{font-size:11pt;color:#46425a;border-bottom:1.2pt solid #e15367;padding-bottom:1.5mm;margin-bottom:3mm}
+  .pd-head{display:flex;gap:5mm;align-items:center;border:0.8pt solid #5c576e;margin-top:2.5mm}
+  .pd-head img{width:24mm;margin:2mm}
+  .pd-head .pd-tit{background:#5c576e;color:#fff;flex:1;padding:3.5mm 6mm;align-self:stretch}
+  .pd-head h1{font-size:12.5pt;line-height:1.2;font-weight:600}
+  .pd-head p{font-size:7.5pt;color:#d7d4e4;margin-top:1.2mm}
+  .pd-sec{margin-top:3mm}
+  .pd-sec h2{font-size:9.5pt;color:#46425a;border-bottom:1pt solid #e15367;padding-bottom:1mm;margin-bottom:1.8mm}
   .pd-grid{display:flex;gap:5mm;flex-wrap:wrap}
-  .pd-field{border:0.8pt solid #c9c5d6;border-radius:2mm;padding:2mm 4mm;font-size:10pt}
+  .pd-field{border:0.8pt solid #c9c5d6;border-radius:1.5mm;padding:1.5mm 4mm;font-size:9.5pt}
   .pd-field .l{font-size:7.5pt;color:#7b768e;display:block;text-transform:uppercase;letter-spacing:.5pt}
   .pd-field .v{font-weight:600;font-variant-numeric:tabular-nums}
-  table.pd-tab{width:100%;border-collapse:collapse;font-size:9pt;margin-top:1mm}
-  table.pd-tab th{background:#5c576e;color:#fff;padding:1.6mm 2.5mm;text-align:left;font-size:8pt;font-weight:500}
-  table.pd-tab td{border:0.6pt solid #c9c5d6;padding:1.6mm 2.5mm}
-  .pd-result{border:1.4pt solid #e15367;background:#fdeef0;border-radius:2mm;padding:3mm 5mm;
-             display:flex;justify-content:space-between;align-items:center;margin-top:2mm}
-  .pd-result .big{font-size:15pt;font-weight:700;color:#e15367}
-  .pd-tarifa{display:flex;gap:4mm;align-items:center;border:0.8pt solid #c9c5d6;border-radius:2mm;
-             padding:2mm 4mm;margin-top:2mm;font-size:9pt}
-  .pd-tarifa .bx{width:5.5mm;height:5.5mm;border:1.2pt solid #46425a;border-radius:1mm;flex:0 0 auto;
-                 display:grid;place-items:center;font-weight:700;font-size:10pt}
-  .pd-tarifa .pr{width:18mm;font-weight:600;flex:0 0 auto}
+  .pd-alumno{display:flex;gap:4mm;margin-top:2mm}
+  .pd-alumno .ab{border:1pt solid #e15367;background:#fdeef0;border-radius:1.5mm;padding:1.8mm 5mm}
+  .pd-alumno .ab.name{flex:1}
+  .pd-alumno .ab .l{font-size:8pt;color:#e15367;display:block;text-transform:uppercase;letter-spacing:.5pt;font-weight:600}
+  .pd-alumno .ab .v{font-size:12.5pt;font-weight:700;color:#46425a}
+  .pd-counts{display:flex;gap:4mm;margin-top:1.5mm}
+  .pd-counts .cc{flex:1;border:0.8pt solid #b6cebe;background:#ecf3ee;border-radius:1.5mm;padding:1.5mm 4mm;
+                 display:flex;justify-content:space-between;align-items:center}
+  .pd-counts .cc .l{font-size:8.5pt;color:#46425a}
+  .pd-counts .cc .v{font-size:11.5pt;font-weight:700;color:#5d7d69}
+  table.pd-tab{width:100%;border-collapse:collapse;font-size:8.5pt;margin-top:1mm}
+  table.pd-tab th{background:#5c576e;color:#fff;padding:1.1mm 2.5mm;text-align:left;font-size:7.5pt;font-weight:500}
+  table.pd-tab td{border:0.6pt solid #c9c5d6;padding:1.1mm 2.5mm}
+  .pd-result{border:1.4pt solid #e15367;background:#fdeef0;border-radius:1.5mm;padding:2mm 5mm;
+             display:flex;justify-content:space-between;align-items:center;margin-top:1.5mm}
+  .pd-result .big{font-size:13pt;font-weight:700;color:#e15367}
+  .pd-tarifa{display:flex;gap:4mm;align-items:center;border:0.8pt solid #c9c5d6;border-radius:1.5mm;
+             padding:1.4mm 4mm;margin-top:1.4mm;font-size:8.5pt}
+  .pd-tarifa .bx{width:4.6mm;height:4.6mm;border:1.1pt solid #46425a;border-radius:1mm;flex:0 0 auto;
+                 display:grid;place-items:center;font-weight:700;font-size:9pt}
+  .pd-tarifa .pr{width:15mm;font-weight:600;flex:0 0 auto}
   .pd-tarifa.sel{border:1.4pt solid #e15367;background:#fdeef0}
   .pd-tarifa.sel .bx{background:#e15367;border-color:#e15367;color:#fff}
-  .pd-decl{font-size:9pt;border:0.6pt solid #c9c5d6;background:#f6f5f9;border-radius:2mm;padding:3mm 4mm;text-align:justify}
-  .pd-fecha{margin-top:4mm;font-size:10pt}
-  .pd-firmas{display:flex;gap:5mm;margin-top:5mm}
-  .pd-firmas div{flex:1;border:0.6pt solid #c9c5d6;height:26mm;padding:2mm 3mm;font-size:8.5pt;color:#46425a}
-  .pd-foot{margin-top:6mm;font-size:7.5pt;color:#7b768e;border-top:0.6pt solid #c9c5d6;padding-top:2mm}
+  .pd-decl{font-size:8pt;border:0.6pt solid #c9c5d6;background:#f6f5f9;border-radius:1.5mm;padding:2mm 4mm;text-align:justify;line-height:1.35}
+  .pd-fecha{margin-top:2.5mm;font-size:9pt}
+  .pd-firmas{display:flex;gap:4mm;margin-top:2.5mm}
+  .pd-firmas div{flex:1;border:0.6pt solid #c9c5d6;height:18mm;padding:1.5mm 3mm;font-size:8pt;color:#46425a}
+  .pd-foot{margin-top:3mm;font-size:7pt;color:#7b768e;border-top:0.6pt solid #c9c5d6;padding-top:1.5mm}
 }
 </style>
 </head>
@@ -263,6 +278,16 @@ table.membros input,table.membros select{padding:7px 8px;font-size:13.5px;border
   <div class="paso-body" style="padding-top:20px">
     <label class="fl" for="centro" data-i18n="lbl_centro">Centro educativo</label>
     <input type="text" id="centro" value="CEIP Plurilingüe de Monforte de Lemos" autocomplete="organization">
+    <div class="alumno-row">
+      <div class="alumno-name">
+        <label class="fl" for="alumno" data-i18n="lbl_alumno">Nome do alumno/a</label>
+        <input type="text" id="alumno" autocomplete="off">
+      </div>
+      <div class="alumno-curso">
+        <label class="fl" for="curso" data-i18n="lbl_curso">Curso</label>
+        <input type="text" id="curso" autocomplete="off">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -423,6 +448,7 @@ const I18N = {
   subtitle:"Anexo II · Curso 2026/2027 · Consellería de Educación, Ciencia, Universidades e FP",
   intro:'<b>Como funciona:</b> cubra os pasos 1 e 2 coa súa declaración da renda de 2025 diante. A aplicación calcula automaticamente a renda per cápita e <b>marca a cota de comedor que lle corresponde</b>. Despois prema «Imprimir o impreso cuberto», asíneno ambos proxenitores e entrégueo no centro. Os datos non saen do seu dispositivo.',
   lbl_centro:"Centro educativo",
+  lbl_alumno:"Nome do alumno/a", lbl_curso:"Curso",
   p1_h:"Renda neta da familia (IRPF 2025)",
   p1_hint:"Copie os importes da declaración da renda do exercicio 2025. Se os proxenitores declararon por separado, sume as casiñas das dúas declaracións. Pode usar coma ou punto decimal.",
   lbl_c435:"Casiña 435 · base impoñible xeral",
@@ -469,6 +495,8 @@ const I18N = {
   dateLoc:'gl-ES',
   pd_title:"AUTODECLARACIÓN DO PREZO DO COMEDOR ESCOLAR",
   pd_centro:"Centro educativo",
+  pd_alumno:"Alumno/a", pd_curso:"Curso",
+  pd_cnt_y:"Membros da unidade familiar", pd_cnt_men:"Menores escolarizados (Primaria/ESO)",
   pd_A:"A · Renda neta IRPF 2025",
   pd_A_txt:'A renda neta familiar (X) calculouse conforme á fórmula oficial <b>casiña 435 + casiña 460 − casiña 595</b> da declaración do IRPF do exercicio 2025. <i>Os importes non se consignan neste impreso por protección de datos de carácter persoal.</i>',
   pd_B:(y)=>`B · Membros da unidade familiar (Y = ${y})`,
@@ -493,6 +521,7 @@ const I18N = {
   subtitle:"Anexo II · Curso 2026/2027 · Consellería de Educación, Ciencia, Universidades y FP",
   intro:'<b>Cómo funciona:</b> rellene los pasos 1 y 2 con su declaración de la renta de 2025 delante. La aplicación calcula automáticamente la renta per cápita y <b>marca la cuota de comedor que le corresponde</b>. Después pulse «Imprimir el impreso cumplimentado», fírmenlo ambos progenitores y entréguelo en el centro. Los datos no salen de su dispositivo.',
   lbl_centro:"Centro educativo",
+  lbl_alumno:"Nombre del alumno/a", lbl_curso:"Curso",
   p1_h:"Renta neta de la familia (IRPF 2025)",
   p1_hint:"Copie los importes de la declaración de la renta del ejercicio 2025. Si los progenitores declararon por separado, sume las casillas de las dos declaraciones. Puede usar coma o punto decimal.",
   lbl_c435:"Casilla 435 · base imponible general",
@@ -538,6 +567,8 @@ const I18N = {
   dateLoc:'es-ES',
   pd_title:"AUTODECLARACIÓN DEL PRECIO DEL COMEDOR ESCOLAR",
   pd_centro:"Centro educativo",
+  pd_alumno:"Alumno/a", pd_curso:"Curso",
+  pd_cnt_y:"Miembros de la unidad familiar", pd_cnt_men:"Menores escolarizados (Primaria/ESO)",
   pd_A:"A · Renta neta IRPF 2025",
   pd_A_txt:'La renta neta familiar (X) se calculó conforme a la fórmula oficial <b>casilla 435 + casilla 460 − casilla 595</b> de la declaración del IRPF del ejercicio 2025. <i>Los importes no se consignan en este impreso por protección de datos de carácter personal.</i>',
   pd_B:(y)=>`B · Miembros de la unidad familiar (Y = ${y})`,
@@ -721,6 +752,10 @@ function buildPrint(){
     <div class="pd-grid">
       <div class="pd-field" style="flex:1"><span class="l">${t('pd_centro')}</span><span class="v">${esc($('centro').value)||'&nbsp;'}</span></div>
     </div>
+    <div class="pd-alumno">
+      <div class="ab name"><span class="l">${t('pd_alumno')}</span><span class="v">${esc($('alumno').value)||'&nbsp;'}</span></div>
+      <div class="ab"><span class="l">${t('pd_curso')}</span><span class="v">${esc($('curso').value)||'&nbsp;'}</span></div>
+    </div>
   </div>
 
   <div class="pd-sec"><h2>${t('pd_A')}</h2>
@@ -736,6 +771,10 @@ function buildPrint(){
       <td style="text-align:center">${r.escx?'✗':''}</td></tr>`).join('')}
     </tbody></table>
     <p style="font-size:7.5pt;color:#7b768e;margin-top:1mm">${t('pd_foot_esc')(state.men)}</p>
+    <div class="pd-counts">
+      <div class="cc"><span class="l">${t('pd_cnt_y')}</span><span class="v">${state.Y}</span></div>
+      <div class="cc"><span class="l">${t('pd_cnt_men')}</span><span class="v">${state.men}</span></div>
+    </div>
   </div>
 
   <div class="pd-sec"><h2>${t('pd_C')}</h2>
