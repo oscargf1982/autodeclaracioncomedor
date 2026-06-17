@@ -30,10 +30,28 @@ header.site{background:var(--slate);color:#fff;padding:16px 20px 18px}
 .logo-box{background:#fff;border-radius:9px;padding:7px 10px;flex:0 0 auto}
 .logo-box img{display:block;width:96px;height:auto}
 .htext{min-width:0}
-.langtoggle{display:inline-flex;gap:0;border:1px solid rgba(255,255,255,.4);border-radius:8px;overflow:hidden;margin-top:12px}
-.langtoggle button{background:transparent;color:#d7d4e4;border:none;font:inherit;font-size:13px;font-weight:500;padding:6px 14px;cursor:pointer;transition:background .15s,color .15s}
+.langtoggle{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid rgba(255,255,255,.4);border-radius:8px;overflow:hidden;margin-top:12px}
+.langtoggle button{background:transparent;color:#d7d4e4;border:none;border-left:1px solid rgba(255,255,255,.18);font:inherit;font-size:13px;font-weight:500;padding:6px 13px;cursor:pointer;transition:background .15s,color .15s}
+.langtoggle button:first-child{border-left:none}
 .langtoggle button.on{background:#fff;color:var(--slate)}
 .langtoggle button:not(.on):hover{background:rgba(255,255,255,.12);color:#fff}
+/* ---------- RTL (árabe) ---------- */
+body.rtl{direction:rtl}
+body.rtl .langtoggle{direction:ltr}
+body.rtl label.fl,body.rtl .paso-head,body.rtl .count-chip,body.rtl .tarifa .cond,body.rtl .help,body.rtl .caso{text-align:right}
+body.rtl .badge{margin-left:0}
+body.rtl input[type=text],body.rtl select,body.rtl textarea{text-align:right}
+body.rtl input.num{text-align:left;direction:ltr}
+body.rtl .formula{direction:ltr}
+body.rtl .formula label.fl{text-align:right}
+body.rtl .percap .frm,body.rtl .percap .val,body.rtl .xresult .val{direction:ltr;unicode-bidi:isolate}
+body.rtl .tarifa{direction:rtl}
+body.rtl .rinfo{text-align:right}
+body.rtl table.membros th,body.rtl table.membros td{text-align:right}
+body.rtl .ac-body p,body.rtl .ac-body{text-align:right}
+/* o documento impreso vai SEMPRE en galego e de esquerda a dereita */
+#printdoc,#printdoc *{direction:ltr !important}
+#printdoc .pd-decl,#printdoc .pd-sec,#printdoc table.pd-tab th,#printdoc table.pd-tab td{text-align:left}
 header.site h1{font-size:clamp(18px,3vw,24px);line-height:1.18;font-weight:600;letter-spacing:.2px}
 header.site p{color:#d7d4e4;font-size:12.5px;margin-top:5px;font-weight:300}
 .intro{max-width:880px;margin:16px auto 0;padding:0 20px}
@@ -187,7 +205,7 @@ table.membros input,table.membros select{padding:7px 8px;font-size:13.5px;border
   .rinfo{min-width:100%}
   .rinfo .rv{font-size:21px}
   .btn-print{width:100%;padding:13px 18px}
-  .langtoggle button{padding:7px 16px;font-size:13px}
+  .langtoggle button{padding:6px 11px;font-size:12.5px}
 }
 @media(max-width:380px){
   header.site h1{font-size:16px}
@@ -259,6 +277,10 @@ table.membros input,table.membros select{padding:7px 8px;font-size:13.5px;border
         <div class="langtoggle" role="group" aria-label="Idioma / Idioma">
           <button type="button" id="lang-gl" class="on" onclick="setLang('gl')">Galego</button>
           <button type="button" id="lang-es" onclick="setLang('es')">Castellano</button>
+          <button type="button" id="lang-ar" onclick="setLang('ar')" lang="ar">العربية</button>
+          <button type="button" id="lang-dar" onclick="setLang('dar')" lang="ar">الدارجة</button>
+          <button type="button" id="lang-fr" onclick="setLang('fr')">Français</button>
+          <button type="button" id="lang-en" onclick="setLang('en')">English</button>
         </div>
       </div>
     </div>
@@ -469,7 +491,7 @@ const I18N = {
   p3_hint:"Calcúlase automaticamente: X / Y. Este dato determina a cota.",
   p4_h:"Cota que lle corresponde",
   p4_hint:"Márcase automaticamente segundo a renda per cápita e o número de menores escolarizados.",
-  perday:"por día de servizo",
+  perday:"por día de servizo", perCapitaUnit:"€/ano",
   t0:'1, 2, 3 ou máis menores escolarizados e renda per cápita <b>ata 7.000,00 €</b>.',
   t1:'1 ou 2 menores con renda per cápita <b>de 7.000,01 a 8.000,00 €</b> · ou 3 ou máis menores con renda per cápita <b>desde 7.000,01 €</b> (sen límite superior).',
   t25:'1 ou 2 menores escolarizados con renda per cápita <b>de 8.000,01 a 9.000,00 €</b>.',
@@ -542,7 +564,7 @@ const I18N = {
   p3_hint:"Se calcula automáticamente: X / Y. Este dato determina la cuota.",
   p4_h:"Cuota que le corresponde",
   p4_hint:"Se marca automáticamente según la renta per cápita y el número de menores escolarizados.",
-  perday:"por día de servicio",
+  perday:"por día de servicio", perCapitaUnit:"€/año",
   t0:'1, 2, 3 o más menores escolarizados y renta per cápita <b>hasta 7.000,00 €</b>.',
   t1:'1 o 2 menores con renta per cápita <b>de 7.000,01 a 8.000,00 €</b> · o 3 o más menores con renta per cápita <b>desde 7.000,01 €</b> (sin límite superior).',
   t25:'1 o 2 menores escolarizados con renta per cápita <b>de 8.000,01 a 9.000,00 €</b>.',
@@ -587,17 +609,308 @@ const I18N = {
         {p:'1 €',c:'1–2 menores: per cápita de 7.000,01 a 8.000,00 € · 3+ menores: desde 7.000,01 €'},
         {p:'2,50 €',c:'1–2 menores escolarizados: per cápita de 8.000,01 a 9.000,00 €'},
         {p:'4,50 €',c:'1–2 menores: per cápita desde 9.000,01 € · o escolarización fuera del centro que corresponde'}]
+ },
+ ar:{
+  title:"التصريح الذاتي بثمن المطعم المدرسي",
+  subtitle:"الملحق II · العام الدراسي 2026/2027 · وزارة التعليم والعلوم والجامعات والتكوين المهني",
+  intro:'<b>طريقة الاستعمال:</b> أكمل الخطوتين 1 و2 وأمامك إقرارك الضريبي عن دخل سنة 2025. يحسب التطبيق تلقائيًا الدخل الصافي للفرد و<b>يحدّد رسم المطعم المدرسي المناسب لكم</b>. بعد ذلك اضغط «طباعة الاستمارة المعبّأة»، يوقّعها كلا الوالدين، وتُسلّم في المركز. لا تغادر بياناتكم جهازكم.',
+  lbl_centro:"المؤسسة التعليمية",
+  lbl_alumno:"اسم التلميذ/ة", lbl_curso:"المستوى الدراسي",
+  p1_h:"الدخل الصافي للأسرة (الضريبة على الدخل 2025)",
+  p1_hint:"انقل المبالغ من إقرارك الضريبي لسنة 2025. إذا قدّم الوالدان إقرارين منفصلين، اجمع خانات الإقرارين. يمكنك استعمال الفاصلة أو النقطة العشرية.",
+  lbl_c435:"الخانة 435 · الوعاء الخاضع للضريبة العام",
+  lbl_c460:"الخانة 460 · الوعاء الخاضع للضريبة على الادخار",
+  lbl_c595:"الخانة 595 · المبلغ الصافي للضريبة",
+  lbl_x:"الدخل الصافي للأسرة <b>X</b> =",
+  acl_sum:"إيضاحات لتحديد الدخل السنوي للأسرة بشكل صحيح",
+  acl_hint:"(اضغط للاطّلاع)",
+  acl_body:'<p>يُحصَل على الدخل الصافي للفرد داخل الأسرة بإجراء العمليات التالية اعتمادًا على الإقرار الضريبي لسنة 2025: <b>1)</b> يُجمع الوعاء الخاضع للضريبة العام مع الوعاء الخاضع للضريبة على الادخار؛ <b>2)</b> يُطرح من الناتج المبلغ الصافي للضريبة (الخانة 435 + الخانة 460 − الخانة 595). <b>3)</b> يُقسَّم الناتج على عدد أفراد الأسرة. ومفهوم الأسرة هو المُعرَّف في قانون الضريبة على الدخل.</p><p>لتحديد الدخل السنوي للأسرة يجب جمع مداخيل <b>جميع أفراد الأسرة</b>. وقد تظهر في هذه العملية عدة حالات:</p><div class="caso"><b class="ct">1 · كلا الوالدين (أو أي فرد آخر) يحصلان على مداخيل وملزمان بتقديم الإقرار الضريبي السنوي</b>يَنتج مبلغ دخل الأسرة من جمع وطرح الخانات المذكورة (435 + 460 − 595)، تُؤخذ <b>من كل إقرار</b> إذا قُدِّما بشكل فردي، أو من <b>الإقرار المشترك</b>.</div><div class="caso"><b class="ct">2 · كلا الوالدين يحصلان على مداخيل لكن واحدًا منهما فقط ملزم بتقديم الإقرار</b>يَنتج دخل الأسرة من جمع وطرح الخانات المذكورة للفرد الذي قدّم الإقرار، مضافًا إليه المبلغ الناتج عن الفرد الآخر الذي لم يقدّم إقرارًا. هذا الأخير، حسب <b>بياناته الضريبية</b>، يجمع مبالغ الخانتين <b>0003</b> (الأجور النقدية) و<b>0027</b> (الفوائد)، ويطرح مبالغ الخانات <b>0013</b> (اشتراكات الضمان الاجتماعي) و<b>0596</b> (الاقتطاعات من العمل) و<b>0597</b> (الاقتطاعات من رأس المال المنقول)، وفقًا للمادة 16.2.الثالثة من المرسوم 132/2013 بتاريخ 1 غشت.</div><div class="caso"><b class="ct">3 · كلا الوالدين يحصلان على مداخيل لكنهما غير ملزمين بتقديم الإقرار، أو لا يحصلان على أي دخل خاضع للضريبة</b>في هذه الحالات، على المعنيين تدوين بياناتهم الضريبية بنفس الطريقة المبيّنة في الحالة السابقة للأفراد الذين لم يقدّموا إقرارًا (الخانات 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"أفراد الأسرة",
+  p2_hint:'أدرج <b>جميع</b> الأفراد (الوالدين والأبناء). علّم خانة «متمدرس/ة» للأبناء الذين يدرسون في السنة الثانية من التعليم الأولي أو في التعليم الأساسي الإلزامي (الابتدائي أو الثانوي الإعدادي).',
+  th_par:"صلة القرابة", th_dni:"بطاقة التعريف", th_ape:"النسب", th_nom:"الاسم", th_dat:"تاريخ الازدياد", th_esc:"متمدرس/ة*",
+  btn_add:"+ إضافة فرد",
+  lbl_y:"أفراد الأسرة <b>Y</b>",
+  lbl_nmen:"القاصرون المتمدرسون (الأولي/الأساسي)",
+  fora:'التلميذ متمدرس، <b>لأسباب عائلية أو شخصية، خارج المؤسسة التعليمية المخصّصة له</b> (في هذه الحالة يكون الرسم دائمًا 4٫50 € في اليوم، بصرف النظر عن الدخل).',
+  p3_h:"الدخل الصافي للفرد",
+  p3_hint:"يُحسب تلقائيًا: X / Y. هذا المعطى هو الذي يحدّد الرسم.",
+  p4_h:"الرسم المناسب لكم",
+  p4_hint:"يُحدَّد تلقائيًا حسب الدخل الصافي للفرد وعدد القاصرين المتمدرسين.",
+  perday:"عن كل يوم خدمة", perCapitaUnit:"€/سنة",
+  t0:'1 أو 2 أو 3 أو أكثر من القاصرين المتمدرسين ودخل صافٍ للفرد <b>حتى 7.000,00 €</b>.',
+  t1:'قاصر أو قاصران بدخل صافٍ للفرد <b>من 7.000,01 إلى 8.000,00 €</b> · أو 3 قاصرين فأكثر بدخل صافٍ للفرد <b>ابتداءً من 7.000,01 €</b> (دون حد أقصى).',
+  t25:'قاصر أو قاصران متمدرسان بدخل صافٍ للفرد <b>من 8.000,01 إلى 9.000,00 €</b>.',
+  t45:'قاصر أو قاصران بدخل صافٍ للفرد <b>ابتداءً من 9.000,01 €</b> · أو تلميذ متمدرس خارج المؤسسة المخصّصة له.',
+  p5_h:"التصريح والمكان والتاريخ",
+  p5_hint:"يتم التوقيع يدويًا على الورقة المطبوعة.",
+  declara:'نصرّح تحت القَسَم بصحة البيانات المُدرَجة <b style="text-decoration:underline">ونأذن</b> للوزارة بالاطّلاع على البيانات الشخصية وبيانات الإقامة والدخل اللازمة، عبر منصة تبادل البيانات والوكالة الوطنية لإدارة الضرائب التابعة للإدارة العامة للدولة.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">توقيع جميع أفراد الأسرة البالغين سنّ الرشد إلزامي</div>',
+  lbl_lugar:"المدينة", lbl_data:"التاريخ",
+  rl:"رسم المطعم", btn_print:"طباعة الاستمارة المعبّأة",
+  ph_lugar:"مثال: فيغو", ph_ape:"النسب", ph_nom:"الاسم", ph_esc_title:"يدرس في الأولي السنة الثانية أو في التعليم الأساسي",
+  opt_prox:"أب/أم", opt_fillo:"ابن/ابنة", del_title:"حذف الفرد",
+  quota_unit:"/ عن كل يوم خدمة",
+  msg_fill:"أكمل الخطوتين 1 و2 لمعرفة الرسم.",
+  msg_esc:"علّم «متمدرس/ة» لابن واحد على الأقل لتحديد الرسم.",
+  why_fora:"تلميذ متمدرس خارج المؤسسة المخصّصة له",
+  why0:(m)=>`دخل صافٍ للفرد حتى 7.000,00 € مع ${m} قاصر متمدرس`,
+  why1b:"3 قاصرين فأكثر متمدرسين بدخل صافٍ للفرد ابتداءً من 7.000,01 €",
+  why1:"دخل صافٍ للفرد من 7.000,01 إلى 8.000,00 €",
+  why25:"دخل صافٍ للفرد من 8.000,01 إلى 9.000,00 €",
+  why45:"دخل صافٍ للفرد ابتداءً من 9.000,01 €",
+  months:['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'],
+  dateLoc:'ar-MA',
+  pd_title:"التصريح الذاتي بثمن المطعم المدرسي",
+  pd_centro:"المؤسسة التعليمية",
+  pd_alumno:"التلميذ/ة", pd_curso:"المستوى",
+  pd_cnt_y:"أفراد الأسرة", pd_cnt_men:"القاصرون المتمدرسون (الأولي/الأساسي)",
+  pd_A:"أ · الدخل الصافي للضريبة 2025",
+  pd_A_txt:'حُسِب الدخل الصافي للأسرة (X) وفق الصيغة الرسمية <b>الخانة 435 + الخانة 460 − الخانة 595</b> من الإقرار الضريبي لسنة 2025. <i>لا تُدرَج المبالغ في هذه الاستمارة حمايةً للبيانات الشخصية.</i>',
+  pd_B:(y)=>`ب · أفراد الأسرة (Y = ${y})`,
+  pd_foot_esc:(m)=>`* يدرس في السنة الثانية من التعليم الأولي أو في التعليم الأساسي الإلزامي. القاصرون المتمدرسون: ${m}.`,
+  pd_C:"ج · الدخل الصافي للفرد داخل الأسرة",
+  pd_C_txt:(y)=>`حُسِب الدخل الصافي للفرد (X / Y) بقسمة الدخل الصافي للأسرة على <b>${y}</b> من أفرادها. ويقع الناتج ضمن الشريحة الموافقة للخانة المُعلَّمة في الفقرة د.`,
+  pd_D:"د · التصريح الذاتي — الأداء عن كل يوم خدمة",
+  pd_fora:'<b>يُصرَّح</b> بأن التلميذ متمدرس، لأسباب عائلية أو شخصية، خارج المؤسسة التعليمية المخصّصة له.',
+  pd_decl:'نصرّح تحت القَسَم بصحة البيانات المُدرَجة <b style="text-decoration:underline">ونأذن</b> للوزارة بالاطّلاع على البيانات الشخصية وبيانات الإقامة والدخل اللازمة، عبر منصة تبادل البيانات والوكالة الوطنية لإدارة الضرائب التابعة للإدارة العامة للدولة.',
+  pd_imprescindible:"توقيع جميع أفراد الأسرة البالغين سنّ الرشد إلزامي",
+  pd_en:"في", pd_a:"بتاريخ", pd_de:"",
+  pd_firma_prox:"توقيع الأب/الأم:",
+  pd_firma_fillos:"توقيع الأبناء البالغين سنّ الرشد:",
+  pd_foot:"الملحق II · نموذج التصريح الذاتي والمواصفات · دخل سنة 2025 · وثيقة معبّأة بتطبيق المركز",
+  pd_T:[{p:'0 €',c:'دخل صافٍ للفرد حتى 7.000,00 € (1 أو 2 أو 3 أو أكثر من القاصرين المتمدرسين)'},
+        {p:'1 €',c:'1–2 قاصر: للفرد من 7.000,01 إلى 8.000,00 € · 3 فأكثر: ابتداءً من 7.000,01 €'},
+        {p:'2,50 €',c:'1–2 قاصر متمدرس: للفرد من 8.000,01 إلى 9.000,00 €'},
+        {p:'4,50 €',c:'1–2 قاصر: للفرد ابتداءً من 9.000,01 € · أو التمدرس خارج المؤسسة المخصّصة'}]
+ },
+ dar:{
+  title:"التصريح ديال ثمن المطعم ديال المدرسة",
+  subtitle:"الملحق II · العام الدراسي 2026/2027 · وزارة التعليم والعلوم والجامعات والتكوين المهني",
+  intro:'<b>كيفاش تخدم بيه:</b> كمّل الخطوة 1 و2 وقدّامك التصريح الضريبي ديال الدخل ديال 2025. التطبيق كيحسب وحدو الدخل الصافي لكل فرد و<b>كيعلّم على الثمن ديال المطعم اللي خاصكم</b>. من بعد دوس على «طبع الورقة المعمّرة»، يوقّعوها بجوج ديال الوالدين، وسلّموها فالمدرسة. البيانات ديالكم ما كتخرجش من الجهاز ديالكم.',
+  lbl_centro:"المؤسسة التعليمية",
+  lbl_alumno:"سميّة ديال التلميذ/ة", lbl_curso:"المستوى",
+  p1_h:"الدخل الصافي ديال العائلة (الضريبة على الدخل 2025)",
+  p1_hint:"نقل المبالغ من التصريح الضريبي ديالك ديال 2025. إلا كان الوالدين دارو جوج تصاريح بوحدهم، جمع الخانات ديال الجوج. تقدر تستعمل الفاصلة ولا النقطة.",
+  lbl_c435:"الخانة 435 · الوعاء الخاضع للضريبة العام",
+  lbl_c460:"الخانة 460 · الوعاء الخاضع للضريبة على الادخار",
+  lbl_c595:"الخانة 595 · المبلغ الصافي ديال الضريبة",
+  lbl_x:"الدخل الصافي ديال العائلة <b>X</b> =",
+  acl_sum:"توضيحات باش تحسب الدخل السنوي ديال العائلة مزيان",
+  acl_hint:"(دوس باش تشوف)",
+  acl_body:'<p>الدخل الصافي لكل فرد فالعائلة كيتحسب بهاد العمليات على حساب التصريح الضريبي ديال 2025: <b>1)</b> كتجمع الوعاء الخاضع للضريبة العام مع الوعاء الخاضع للضريبة على الادخار؛ <b>2)</b> من النتيجة كتنقص المبلغ الصافي ديال الضريبة (الخانة 435 + الخانة 460 − الخانة 595). <b>3)</b> النتيجة كتقسمها على عدد الأفراد ديال العائلة. ومفهوم العائلة هو اللي محدّد فقانون الضريبة على الدخل.</p><p>باش تحسب الدخل السنوي ديال العائلة خاصك تجمع المداخيل ديال <b>جميع الأفراد ديال العائلة</b>. فهاد العملية يمكن يبانو بزّاف ديال الحالات:</p><div class="caso"><b class="ct">1 · الوالدين بجوج (ولا أي فرد آخر) عندهم مداخيل وملزمين يقدّمو التصريح الضريبي السنوي</b>مبلغ الدخل ديال العائلة كيخرج من جمع وطرح الخانات المذكورة (435 + 460 − 595)، كتاخدها <b>من كل تصريح</b> إلا تقدّمو بوحدهم، ولا من <b>التصريح المشترك</b>.</div><div class="caso"><b class="ct">2 · الوالدين بجوج عندهم مداخيل ولكن غير واحد فيهم اللي ملزم يقدّم التصريح</b>الدخل ديال العائلة كيخرج من جمع وطرح الخانات المذكورة للفرد اللي قدّم التصريح، وكتزيد المبلغ ديال الفرد الآخر اللي ما قدّمش تصريح. هاد الأخير، على حساب <b>البيانات الضريبية</b> ديالو، كيجمع الخانتين <b>0003</b> (الأجور النقدية) و<b>0027</b> (الفوائد)، وكينقص الخانات <b>0013</b> (اشتراكات الضمان الاجتماعي) و<b>0596</b> (الاقتطاعات من العمل) و<b>0597</b> (الاقتطاعات من رأس المال المنقول)، بحال ما جا فالمادة 16.2.الثالثة ديال المرسوم 132/2013 ديال 1 غشت.</div><div class="caso"><b class="ct">3 · الوالدين بجوج عندهم مداخيل ولكن ماشي ملزمين يقدّمو التصريح، ولا ما عندهمش دخل خاضع للضريبة</b>فهاد الحالات، خاص المعنيين يكتبو البيانات الضريبية ديالهم بحال ما تشرح فالحالة اللي قبل للأفراد اللي ما قدّموش تصريح (الخانات 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"الأفراد ديال العائلة",
+  p2_hint:'دخّل <b>جميع</b> الأفراد (الوالدين والولاد). علّم خانة «مقري/ة» للولاد اللي كيقراو فالسنة الثانية ديال التعليم الأولي ولا فالتعليم الأساسي الإلزامي (الابتدائي ولا الإعدادي).',
+  th_par:"القرابة", th_dni:"البطاقة", th_ape:"النسب", th_nom:"السمية", th_dat:"تاريخ الازدياد", th_esc:"مقري/ة*",
+  btn_add:"+ زيد فرد",
+  lbl_y:"الأفراد ديال العائلة <b>Y</b>",
+  lbl_nmen:"الصغار المقريين (الأولي/الأساسي)",
+  fora:'التلميذ كيقرا، <b>على حساب أسباب عائلية ولا شخصية، خارج المدرسة اللي خاصو يقرا فيها</b> (فهاد الحالة الثمن ديما 4٫50 € فاليوم، بلا ما يهمّ الدخل).',
+  p3_h:"الدخل الصافي لكل فرد",
+  p3_hint:"كيتحسب وحدو: X / Y. هاد الرقم هو اللي كيحدّد الثمن.",
+  p4_h:"الثمن اللي خاصكم",
+  p4_hint:"كيتعلّم وحدو على حساب الدخل الصافي لكل فرد وعدد الصغار المقريين.",
+  perday:"فكل نهار ديال الخدمة", perCapitaUnit:"€/عام",
+  t0:'1 ولا 2 ولا 3 ولا كثر ديال الصغار المقريين والدخل الصافي لكل فرد <b>حتى 7.000,00 €</b>.',
+  t1:'صغير ولا جوج بدخل صافي لكل فرد <b>من 7.000,01 حتى 8.000,00 €</b> · ولا 3 ولا كثر بدخل صافي لكل فرد <b>من 7.000,01 €</b> (بلا حد).',
+  t25:'صغير ولا جوج مقريين بدخل صافي لكل فرد <b>من 8.000,01 حتى 9.000,00 €</b>.',
+  t45:'صغير ولا جوج بدخل صافي لكل فرد <b>من 9.000,01 €</b> · ولا تلميذ كيقرا خارج المدرسة اللي خاصو.',
+  p5_h:"التصريح والمكان والتاريخ",
+  p5_hint:"التوقيع كيتدار باليد على الورقة المطبوعة.",
+  declara:'كنصرّحو تحت القَسَم بلي البيانات اللي كتبنا صحيحة <b style="text-decoration:underline">وكنأذنو</b> للوزارة باش تشوف البيانات الشخصية وبيانات السكنى والدخل اللي خاصها، عبر منصة تبادل البيانات والوكالة الوطنية ديال الضرائب التابعة للدولة.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">توقيع جميع الأفراد ديال العائلة اللي بالغين سن الرشد إلزامي</div>',
+  lbl_lugar:"المدينة", lbl_data:"التاريخ",
+  rl:"ثمن المطعم", btn_print:"طبع الورقة المعمّرة",
+  ph_lugar:"مثلا: فيغو", ph_ape:"النسب", ph_nom:"السمية", ph_esc_title:"كيقرا فالأولي السنة الثانية ولا فالتعليم الأساسي",
+  opt_prox:"اب/ام", opt_fillo:"ولد/بنت", del_title:"حيّد الفرد",
+  quota_unit:"/ فكل نهار ديال الخدمة",
+  msg_fill:"كمّل الخطوة 1 و2 باش تعرف الثمن.",
+  msg_esc:"علّم «مقري/ة» على الأقل لولد واحد باش يتحدّد الثمن.",
+  why_fora:"تلميذ كيقرا خارج المدرسة اللي خاصو",
+  why0:(m)=>`دخل صافي لكل فرد حتى 7.000,00 € مع ${m} ديال الصغار المقريين`,
+  why1b:"3 ولا كثر ديال الصغار المقريين بدخل صافي لكل فرد من 7.000,01 €",
+  why1:"دخل صافي لكل فرد من 7.000,01 حتى 8.000,00 €",
+  why25:"دخل صافي لكل فرد من 8.000,01 حتى 9.000,00 €",
+  why45:"دخل صافي لكل فرد من 9.000,01 €",
+  months:['يناير','فبراير','مارس','أبريل','ماي','يونيو','يوليوز','غشت','شتنبر','أكتوبر','نونبر','دجنبر'],
+  dateLoc:'ar-MA',
+  pd_title:"التصريح ديال ثمن المطعم ديال المدرسة",
+  pd_centro:"المؤسسة التعليمية",
+  pd_alumno:"التلميذ/ة", pd_curso:"المستوى",
+  pd_cnt_y:"الأفراد ديال العائلة", pd_cnt_men:"الصغار المقريين (الأولي/الأساسي)",
+  pd_A:"أ · الدخل الصافي للضريبة 2025",
+  pd_A_txt:'الدخل الصافي ديال العائلة (X) تحسب على حساب الصيغة الرسمية <b>الخانة 435 + الخانة 460 − الخانة 595</b> من التصريح الضريبي ديال 2025. <i>المبالغ ما كتكتبش فهاد الورقة باش تتحمى البيانات الشخصية.</i>',
+  pd_B:(y)=>`ب · الأفراد ديال العائلة (Y = ${y})`,
+  pd_foot_esc:(m)=>`* كيقرا فالسنة الثانية ديال التعليم الأولي ولا فالتعليم الأساسي الإلزامي. الصغار المقريين: ${m}.`,
+  pd_C:"ج · الدخل الصافي لكل فرد فالعائلة",
+  pd_C_txt:(y)=>`الدخل الصافي لكل فرد (X / Y) تحسب بقسمة الدخل الصافي ديال العائلة على <b>${y}</b> ديال الأفراد. والنتيجة كاينة فالشريحة اللي موافقة للخانة المعلّمة فالفقرة د.`,
+  pd_D:"د · التصريح الذاتي — الأداء فكل نهار ديال الخدمة",
+  pd_fora:'<b>كيتصرّح</b> بلي التلميذ كيقرا، على حساب أسباب عائلية ولا شخصية، خارج المدرسة اللي خاصو.',
+  pd_decl:'كنصرّحو تحت القَسَم بلي البيانات اللي كتبنا صحيحة <b style="text-decoration:underline">وكنأذنو</b> للوزارة باش تشوف البيانات الشخصية وبيانات السكنى والدخل اللي خاصها، عبر منصة تبادل البيانات والوكالة الوطنية ديال الضرائب التابعة للدولة.',
+  pd_imprescindible:"توقيع جميع الأفراد ديال العائلة اللي بالغين سن الرشد إلزامي",
+  pd_en:"ف", pd_a:"بتاريخ", pd_de:"",
+  pd_firma_prox:"توقيع الأب/الأم:",
+  pd_firma_fillos:"توقيع الولاد اللي بالغين سن الرشد:",
+  pd_foot:"الملحق II · نموذج التصريح الذاتي والمواصفات · دخل 2025 · وثيقة معمّرة بتطبيق المدرسة",
+  pd_T:[{p:'0 €',c:'دخل صافي لكل فرد حتى 7.000,00 € (1 ولا 2 ولا 3 ولا كثر ديال الصغار المقريين)'},
+        {p:'1 €',c:'1–2 صغير: للفرد من 7.000,01 حتى 8.000,00 € · 3 ولا كثر: من 7.000,01 €'},
+        {p:'2,50 €',c:'1–2 صغير مقري: للفرد من 8.000,01 حتى 9.000,00 €'},
+        {p:'4,50 €',c:'1–2 صغير: للفرد من 9.000,01 € · ولا القراية خارج المدرسة اللي خاصو'}]
+ },
+ fr:{
+  title:"Auto-déclaration du prix de la cantine scolaire",
+  subtitle:"Annexe II · Année scolaire 2026/2027 · Conseil de l'Éducation, des Sciences, des Universités et de la Formation professionnelle",
+  intro:'<b>Comment ça marche :</b> remplissez les étapes 1 et 2 avec votre déclaration de revenus 2025 sous les yeux. L\'application calcule automatiquement le revenu net par personne et <b>coche le tarif de cantine qui vous correspond</b>. Cliquez ensuite sur «Imprimer le formulaire rempli», les deux parents le signent et vous le remettez à l\'établissement. Vos données ne quittent pas votre appareil.',
+  lbl_centro:"Établissement scolaire",
+  lbl_alumno:"Nom de l'élève", lbl_curso:"Niveau / Classe",
+  p1_h:"Revenu net de la famille (IRPF 2025)",
+  p1_hint:"Recopiez les montants de votre déclaration de revenus de l'exercice 2025. Si les parents ont déclaré séparément, additionnez les cases des deux déclarations. Vous pouvez utiliser la virgule ou le point décimal.",
+  lbl_c435:"Case 435 · base imposable générale",
+  lbl_c460:"Case 460 · base imposable de l'épargne",
+  lbl_c595:"Case 595 · montant net de l'impôt",
+  lbl_x:"Revenu net familial <b>X</b> =",
+  acl_sum:"Précisions pour déterminer correctement le revenu annuel familial",
+  acl_hint:"(cliquez pour consulter)",
+  acl_body:'<p>Le revenu net par personne de la famille s\'obtient en effectuant les calculs suivants à partir de la déclaration de revenus de l\'exercice 2025 : <b>1)</b> on additionne la base imposable générale et la base imposable de l\'épargne ; <b>2)</b> de ce résultat on soustrait le montant net de l\'impôt issu de l\'autoliquidation (case 435 + case 460 − case 595). <b>3)</b> Le résultat obtenu se divise par le nombre de membres de la famille. La notion de famille est celle définie par la réglementation de l\'IRPF.</p><p>Pour déterminer le revenu annuel familial, il faut additionner les revenus de <b>toutes les personnes qui composent la famille</b>. Plusieurs situations peuvent se présenter :</p><div class="caso"><b class="ct">1 · Les deux parents (ou tout autre membre) perçoivent des revenus et sont tenus de présenter la déclaration annuelle de l\'IRPF</b>Le montant du revenu familial résulte des additions et soustractions des cases indiquées (435 + 460 − 595), obtenues <b>de chaque déclaration</b> si elles ont été présentées séparément, ou de la <b>déclaration conjointe</b>.</div><div class="caso"><b class="ct">2 · Les deux parents perçoivent des revenus mais un seul est tenu de présenter la déclaration</b>Le revenu familial résulte des additions et soustractions des cases indiquées pour le membre ayant présenté la déclaration, plus le montant qui résulte pour l\'autre membre qui n\'a pas déclaré. Ce dernier, selon ses <b>données fiscales</b>, doit additionner les cases <b>0003</b> (rémunérations en espèces) et <b>0027</b> (intérêts) et soustraire les cases <b>0013</b> (cotisations de sécurité sociale), <b>0596</b> (retenues sur le travail) et <b>0597</b> (retenues sur le capital mobilier), comme le prévoit l\'article 16.2.troisième du Décret 132/2013 du 1er août.</div><div class="caso"><b class="ct">3 · Les deux parents perçoivent des revenus mais ne sont pas tenus de déclarer, ou ne perçoivent aucun revenu soumis à l\'IRPF</b>Dans ces cas, les intéressés doivent renseigner leurs données fiscales de la même manière que dans le cas précédent pour les membres n\'ayant pas déclaré (cases 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"Membres de la famille",
+  p2_hint:'Incluez <b>tous</b> les membres (parents et enfants). Cochez la colonne «Scolarisé·e» pour les enfants qui suivent le 2e cycle de l\'éducation infantile ou l\'enseignement de base obligatoire (école primaire ou collège / ESO).',
+  th_par:"Lien de parenté", th_dni:"Pièce d'identité", th_ape:"Nom de famille", th_nom:"Prénom", th_dat:"Date de naissance", th_esc:"Scolarisé·e*",
+  btn_add:"+ Ajouter un membre",
+  lbl_y:"Membres de la famille <b>Y</b>",
+  lbl_nmen:"Mineurs scolarisés (infantile 2e cycle / base)",
+  fora:'L\'élève est scolarisé·e, <b>pour des raisons familiales ou personnelles, en dehors de l\'établissement qui lui correspond</b> (dans ce cas le tarif est toujours de 4,50 €/jour, quel que soit le revenu).',
+  p3_h:"Revenu net par personne",
+  p3_hint:"Calculé automatiquement : X / Y. Cette donnée détermine le tarif.",
+  p4_h:"Tarif qui vous correspond",
+  p4_hint:"Coché automatiquement selon le revenu net par personne et le nombre de mineurs scolarisés.",
+  perday:"par jour de service", perCapitaUnit:"€/an",
+  t0:'1, 2, 3 mineurs scolarisés ou plus et revenu net par personne <b>jusqu\'à 7 000,00 €</b>.',
+  t1:'1 ou 2 mineurs avec revenu net par personne <b>de 7 000,01 à 8 000,00 €</b> · ou 3 mineurs ou plus avec revenu net par personne <b>à partir de 7 000,01 €</b> (sans plafond).',
+  t25:'1 ou 2 mineurs scolarisés avec revenu net par personne <b>de 8 000,01 à 9 000,00 €</b>.',
+  t45:'1 ou 2 mineurs avec revenu net par personne <b>à partir de 9 000,01 €</b> · ou élève scolarisé·e hors de l\'établissement qui lui correspond.',
+  p5_h:"Déclaration, lieu et date",
+  p5_hint:"Les signatures se font à la main sur le papier imprimé.",
+  declara:'Nous déclarons sous serment l\'exactitude des données renseignées <b style="text-decoration:underline">ET NOUS AUTORISONS</b> le Conseil à consulter les données personnelles, de résidence et de revenu nécessaires, via la Plateforme d\'Intermédiation de Données et l\'Agence nationale de l\'administration fiscale de l\'État.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">LA SIGNATURE DE TOUS LES MEMBRES MAJEURS DE LA FAMILLE EST INDISPENSABLE</div>',
+  lbl_lugar:"Localité", lbl_data:"Date",
+  rl:"Tarif de la cantine", btn_print:"Imprimer le formulaire rempli",
+  ph_lugar:"ex. : Vigo", ph_ape:"Nom de famille", ph_nom:"Prénom", ph_esc_title:"Suit l'infantile 2e cycle ou l'enseignement de base",
+  opt_prox:"Parent", opt_fillo:"Enfant", del_title:"Supprimer le membre",
+  quota_unit:"/ par jour de service",
+  msg_fill:"Remplissez les étapes 1 et 2 pour connaître le tarif.",
+  msg_esc:"Cochez «Scolarisé·e» pour au moins un enfant afin de déterminer le tarif.",
+  why_fora:"Élève scolarisé·e hors de l'établissement qui lui correspond",
+  why0:(m)=>`Revenu net par personne jusqu'à 7 000,00 € avec ${m} mineur${m>1?'s':''} scolarisé${m>1?'s':''}`,
+  why1b:"3 mineurs scolarisés ou plus avec revenu net par personne à partir de 7 000,01 €",
+  why1:"Revenu net par personne de 7 000,01 à 8 000,00 €",
+  why25:"Revenu net par personne de 8 000,01 à 9 000,00 €",
+  why45:"Revenu net par personne à partir de 9 000,01 €",
+  months:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],
+  dateLoc:'fr-FR',
+  pd_title:"AUTO-DÉCLARATION DU PRIX DE LA CANTINE SCOLAIRE",
+  pd_centro:"Établissement scolaire",
+  pd_alumno:"Élève", pd_curso:"Niveau",
+  pd_cnt_y:"Membres de la famille", pd_cnt_men:"Mineurs scolarisés (primaire/collège)",
+  pd_A:"A · Revenu net IRPF 2025",
+  pd_A_txt:'Le revenu net familial (X) a été calculé selon la formule officielle <b>case 435 + case 460 − case 595</b> de la déclaration IRPF de l\'exercice 2025. <i>Les montants ne sont pas indiqués sur ce formulaire pour la protection des données personnelles.</i>',
+  pd_B:(y)=>`B · Membres de la famille (Y = ${y})`,
+  pd_foot_esc:(m)=>`* Suit le 2e cycle de l'éducation infantile ou l'enseignement de base obligatoire. Mineurs scolarisés : ${m}.`,
+  pd_C:"C · Revenu net par personne de la famille",
+  pd_C_txt:(y)=>`Le revenu net par personne (X / Y) a été calculé en divisant le revenu net familial par les <b>${y}</b> membres de la famille. Le résultat se situe dans la tranche correspondant à la case cochée à la rubrique D.`,
+  pd_D:"D · Auto-déclaration — paiement par jour de service",
+  pd_fora:'<b>Il est déclaré</b> que l\'élève est scolarisé·e, pour des raisons familiales ou personnelles, en dehors de l\'établissement qui lui correspond.',
+  pd_decl:'Nous déclarons sous serment l\'exactitude des données renseignées <b style="text-decoration:underline">ET NOUS AUTORISONS</b> le Conseil à consulter les données personnelles, de résidence et de revenu nécessaires, via la Plateforme d\'Intermédiation de Données et l\'Agence nationale de l\'administration fiscale de l\'État.',
+  pd_imprescindible:"LA SIGNATURE DE TOUS LES MEMBRES MAJEURS DE LA FAMILLE EST INDISPENSABLE",
+  pd_en:"À", pd_a:"le", pd_de:"",
+  pd_firma_prox:"Signature du parent :",
+  pd_firma_fillos:"Signature des enfants majeurs :",
+  pd_foot:"Annexe II · Modèle d'auto-déclaration et spécifications · Revenu de l'exercice 2025 · Document rempli avec l'application de l'établissement",
+  pd_T:[{p:'0 €',c:'Revenu net par personne jusqu\'à 7 000,00 € (1, 2, 3 mineurs scolarisés ou plus)'},
+        {p:'1 €',c:'1–2 mineurs : par personne de 7 000,01 à 8 000,00 € · 3+ mineurs : à partir de 7 000,01 €'},
+        {p:'2,50 €',c:'1–2 mineurs scolarisés : par personne de 8 000,01 à 9 000,00 €'},
+        {p:'4,50 €',c:'1–2 mineurs : par personne à partir de 9 000,01 € · ou scolarisation hors de l\'établissement correspondant'}]
+ },
+ en:{
+  title:"Self-declaration of the school canteen price",
+  subtitle:"Annex II · School year 2026/2027 · Department of Education, Science, Universities and Vocational Training",
+  intro:'<b>How it works:</b> complete steps 1 and 2 with your 2025 income tax return in front of you. The app automatically calculates the net income per person and <b>checks the canteen fee that applies to you</b>. Then click "Print the completed form", both parents sign it, and you hand it in at the school. Your data never leaves your device.',
+  lbl_centro:"School",
+  lbl_alumno:"Student's name", lbl_curso:"Year / Grade",
+  p1_h:"Family net income (Income Tax 2025)",
+  p1_hint:"Copy the amounts from your 2025 income tax return. If the parents filed separately, add the boxes from both returns. You may use a comma or a decimal point.",
+  lbl_c435:"Box 435 · general taxable base",
+  lbl_c460:"Box 460 · savings taxable base",
+  lbl_c595:"Box 595 · net tax amount",
+  lbl_x:"Family net income <b>X</b> =",
+  acl_sum:"Notes for correctly determining the annual family income",
+  acl_hint:"(tap to view)",
+  acl_body:'<p>The net income per family member is obtained by performing the following calculations based on the 2025 income tax return: <b>1)</b> add the general taxable base and the savings taxable base; <b>2)</b> from that result subtract the net tax amount from the self-assessment (box 435 + box 460 − box 595). <b>3)</b> Divide the result by the number of family members. The concept of family is the one defined in the income tax regulations.</p><p>To determine the annual family income, you must add the incomes of <b>all the people who make up the family</b>. Several situations may arise:</p><div class="caso"><b class="ct">1 · Both parents (or any other member) receive income and are required to file the annual income tax return</b>The family income amount results from the additions and subtractions of the indicated boxes (435 + 460 − 595), taken <b>from each return</b> if filed individually, or from the <b>joint return</b>.</div><div class="caso"><b class="ct">2 · Both parents receive income but only one is required to file the return</b>The family income results from the additions and subtractions of the indicated boxes for the member who filed, plus the amount for the other member who did not file. The latter, according to their <b>tax data</b>, must add boxes <b>0003</b> (cash earnings) and <b>0027</b> (interest) and subtract boxes <b>0013</b> (social security contributions), <b>0596</b> (employment withholdings) and <b>0597</b> (movable capital withholdings), as set out in article 16.2.third of Decree 132/2013 of 1 August.</div><div class="caso"><b class="ct">3 · Both parents receive income but are not required to file, or receive no income subject to income tax</b>In these cases, the applicants must enter their tax data in the same way as in the previous case for members who did not file (boxes 0003 + 0027 − 0013 − 0596 − 0597).</div>',
+  p2_h:"Family members",
+  p2_hint:'Include <b>all</b> members (parents and children). Check the "Enrolled" column for the children attending the 2nd cycle of early childhood education or compulsory basic education (primary school or secondary / ESO).',
+  th_par:"Relationship", th_dni:"ID", th_ape:"Surname", th_nom:"First name", th_dat:"Date of birth", th_esc:"Enrolled*",
+  btn_add:"+ Add member",
+  lbl_y:"Family members <b>Y</b>",
+  lbl_nmen:"Enrolled minors (early-2nd cycle / basic)",
+  fora:'The student is enrolled, <b>for family or personal reasons, outside the school that corresponds to them</b> (in this case the fee is always €4.50/day, regardless of income).',
+  p3_h:"Net income per person",
+  p3_hint:"Calculated automatically: X / Y. This figure determines the fee.",
+  p4_h:"Fee that applies to you",
+  p4_hint:"Checked automatically based on net income per person and the number of enrolled minors.",
+  perday:"per service day", perCapitaUnit:"€/year",
+  t0:'1, 2, 3 or more enrolled minors and net income per person <b>up to €7,000.00</b>.',
+  t1:'1 or 2 minors with net income per person <b>from €7,000.01 to €8,000.00</b> · or 3 or more minors with net income per person <b>from €7,000.01</b> (no upper limit).',
+  t25:'1 or 2 enrolled minors with net income per person <b>from €8,000.01 to €9,000.00</b>.',
+  t45:'1 or 2 minors with net income per person <b>from €9,000.01</b> · or a student enrolled outside the school that corresponds to them.',
+  p5_h:"Declaration, place and date",
+  p5_hint:"Signatures are done by hand on the printed paper.",
+  declara:'We declare under oath that the data provided is true <b style="text-decoration:underline">AND WE AUTHORISE</b> the Department to consult the personal, residence and income data required, through the Data Intermediation Platform and the State Tax Administration Agency.<div style="margin-top:10px;text-align:center;font-weight:600;color:var(--coral)">THE SIGNATURE OF ALL ADULT FAMILY MEMBERS IS MANDATORY</div>',
+  lbl_lugar:"Town/City", lbl_data:"Date",
+  rl:"Canteen fee", btn_print:"Print the completed form",
+  ph_lugar:"e.g. Vigo", ph_ape:"Surname", ph_nom:"First name", ph_esc_title:"Attends early-childhood 2nd cycle or basic education",
+  opt_prox:"Parent", opt_fillo:"Child", del_title:"Remove member",
+  quota_unit:"/ per service day",
+  msg_fill:"Complete steps 1 and 2 to find out the fee.",
+  msg_esc:'Check "Enrolled" for at least one child to determine the fee.',
+  why_fora:"Student enrolled outside the school that corresponds to them",
+  why0:(m)=>`Net income per person up to €7,000.00 with ${m} enrolled minor${m>1?'s':''}`,
+  why1b:"3 or more enrolled minors with net income per person from €7,000.01",
+  why1:"Net income per person from €7,000.01 to €8,000.00",
+  why25:"Net income per person from €8,000.01 to €9,000.00",
+  why45:"Net income per person from €9,000.01",
+  months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+  dateLoc:'en-GB',
+  pd_title:"SELF-DECLARATION OF THE SCHOOL CANTEEN PRICE",
+  pd_centro:"School",
+  pd_alumno:"Student", pd_curso:"Year",
+  pd_cnt_y:"Family members", pd_cnt_men:"Enrolled minors (primary/secondary)",
+  pd_A:"A · Net income Income Tax 2025",
+  pd_A_txt:'The family net income (X) was calculated using the official formula <b>box 435 + box 460 − box 595</b> from the 2025 income tax return. <i>The amounts are not shown on this form to protect personal data.</i>',
+  pd_B:(y)=>`B · Family members (Y = ${y})`,
+  pd_foot_esc:(m)=>`* Attends the 2nd cycle of early childhood education or compulsory basic education. Enrolled minors: ${m}.`,
+  pd_C:"C · Family net income per person",
+  pd_C_txt:(y)=>`The net income per person (X / Y) was calculated by dividing the family net income by the <b>${y}</b> family members. The result falls within the bracket corresponding to the box checked in section D.`,
+  pd_D:"D · Self-declaration — payment per service day",
+  pd_fora:'<b>It is declared</b> that the student is enrolled, for family or personal reasons, outside the school that corresponds to them.',
+  pd_decl:'We declare under oath that the data provided is true <b style="text-decoration:underline">AND WE AUTHORISE</b> the Department to consult the personal, residence and income data required, through the Data Intermediation Platform and the State Tax Administration Agency.',
+  pd_imprescindible:"THE SIGNATURE OF ALL ADULT FAMILY MEMBERS IS MANDATORY",
+  pd_en:"In", pd_a:"on", pd_de:"",
+  pd_firma_prox:"Parent's signature:",
+  pd_firma_fillos:"Signature of adult children:",
+  pd_foot:"Annex II · Self-declaration model and specifications · 2025 income · Document completed with the school's application",
+  pd_T:[{p:'0 €',c:'Net income per person up to €7,000.00 (1, 2, 3 or more enrolled minors)'},
+        {p:'1 €',c:'1–2 minors: per person €7,000.01 to €8,000.00 · 3+ minors: from €7,000.01'},
+        {p:'2,50 €',c:'1–2 enrolled minors: per person €8,000.01 to €9,000.00'},
+        {p:'4,50 €',c:'1–2 minors: per person from €9,000.01 · or enrolled outside the corresponding school'}]
  }
 };
 let LANG = 'gl';
 const t = k => I18N[LANG][k];
+const RTL = {ar:true, dar:true};
 
 window.setLang = function(l){
   if(!I18N[l]) return;
   LANG = l;
-  document.documentElement.lang = (l==='gl'?'gl':'es');
-  $('lang-gl').classList.toggle('on', l==='gl');
-  $('lang-es').classList.toggle('on', l==='es');
+  const rtl = !!RTL[l];
+  document.documentElement.lang = l;
+  document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+  document.body.classList.toggle('rtl', rtl);
+  ['gl','es','ar','dar','fr','en'].forEach(x=>{ const btn=$('lang-'+x); if(btn) btn.classList.toggle('on', l===x); });
   // textos estáticos
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const key = el.getAttribute('data-i18n');
@@ -698,7 +1011,7 @@ function calc(){
   const pc = Y>0 ? X/Y : 0;
   const okPC = filledX && Y>0;
   $('pcformula').textContent = okPC ? `${fmt(X)} € / ${Y} =` : 'X / Y =';
-  $('pcval').textContent = okPC ? fmt(pc)+' €/ano' : '—';
+  $('pcval').textContent = okPC ? fmt(pc)+' '+t('perCapitaUnit') : '—';
 
   const res = okPC ? tarifa(pc, men, fora) : (fora ? tarifa(0,0,true) : null);
   document.querySelectorAll('.tarifa').forEach(el=>{
@@ -727,77 +1040,80 @@ $('data').value = new Date().toISOString().slice(0,10);
 const esc = s => String(s||'').replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function buildPrint(){
   if(!state) return;
+  const tg = k => I18N.gl[k];                 // o impreso vai SEMPRE en galego
   const logo = $('logoimg').src;
+  const parGL = v => (v === t('opt_fillo')) ? I18N.gl.opt_fillo : I18N.gl.opt_prox;
   const rows = [...tbody.querySelectorAll('tr')].map(r=>({
-    par: r.querySelector('.m-par').value, dni: r.querySelector('.m-dni').value,
+    par: parGL(r.querySelector('.m-par').value), dni: r.querySelector('.m-dni').value,
     ape: r.querySelector('.m-ape').value, nom: r.querySelector('.m-nom').value,
     dat: r.querySelector('.m-dat').value, escx: r.querySelector('.m-esc').checked
   }));
-  const MESES = t('months');
-  let dataStr = LANG==='es' ? '____ de ________ de 2026' : '____ de ________ de 2026';
+  const MESES = tg('months');
+  let dataStr = '____ de ________ de 2026';
   if($('data').value){
     const d = new Date($('data').value+'T12:00:00');
-    dataStr = `${d.getDate()} ${t('pd_de')} ${MESES[d.getMonth()]} ${t('pd_de')} ${d.getFullYear()}`;
+    dataStr = `${d.getDate()} ${tg('pd_de')} ${MESES[d.getMonth()]} ${tg('pd_de')} ${d.getFullYear()}`.replace(/\s+/g,' ').trim();
   }
-  const T = t('pd_T').map((x,i)=>({t:[0,1,2.5,4.5][i], p:x.p, c:x.c}));
+  const T = tg('pd_T').map((x,i)=>({t:[0,1,2.5,4.5][i], p:x.p, c:x.c}));
+  $('printdoc').setAttribute('dir','ltr');
   $('printdoc').innerHTML = `
   <div class="pd-band"><span style="background:#e15367"></span><span style="background:#b6cebe"></span><span style="background:#5c576e"></span></div>
   <div class="pd-head">
     <img src="${logo}" alt="">
-    <div class="pd-tit"><h1>${t('pd_title')}</h1>
-    <p>${t('subtitle')}</p></div>
+    <div class="pd-tit"><h1>${tg('pd_title')}</h1>
+    <p>${tg('subtitle')}</p></div>
   </div>
 
   <div class="pd-sec">
     <div class="pd-grid">
-      <div class="pd-field" style="flex:1"><span class="l">${t('pd_centro')}</span><span class="v">${esc($('centro').value)||'&nbsp;'}</span></div>
+      <div class="pd-field" style="flex:1"><span class="l">${tg('pd_centro')}</span><span class="v">${esc($('centro').value)||'&nbsp;'}</span></div>
     </div>
     <div class="pd-alumno">
-      <div class="ab name"><span class="l">${t('pd_alumno')}</span><span class="v">${esc($('alumno').value)||'&nbsp;'}</span></div>
-      <div class="ab"><span class="l">${t('pd_curso')}</span><span class="v">${esc($('curso').value)||'&nbsp;'}</span></div>
+      <div class="ab name"><span class="l">${tg('pd_alumno')}</span><span class="v">${esc($('alumno').value)||'&nbsp;'}</span></div>
+      <div class="ab"><span class="l">${tg('pd_curso')}</span><span class="v">${esc($('curso').value)||'&nbsp;'}</span></div>
     </div>
   </div>
 
-  <div class="pd-sec"><h2>${t('pd_A')}</h2>
-    <p style="font-size:9pt;text-align:justify">${t('pd_A_txt')}</p>
+  <div class="pd-sec"><h2>${tg('pd_A')}</h2>
+    <p style="font-size:9pt;text-align:justify">${tg('pd_A_txt')}</p>
   </div>
 
-  <div class="pd-sec"><h2>${t('pd_B')(state.Y)}</h2>
+  <div class="pd-sec"><h2>${tg('pd_B')(state.Y)}</h2>
     <table class="pd-tab"><thead><tr>
-      <th>${t('th_par')}</th><th>${t('th_dni')}</th><th>${t('th_ape')}</th><th>${t('th_nom')}</th><th>${t('th_dat')}</th><th>${t('th_esc')}</th>
+      <th>${tg('th_par')}</th><th>${tg('th_dni')}</th><th>${tg('th_ape')}</th><th>${tg('th_nom')}</th><th>${tg('th_dat')}</th><th>${tg('th_esc')}</th>
     </tr></thead><tbody>
     ${rows.map(r=>`<tr><td>${esc(r.par)}</td><td>${esc(r.dni)}</td><td>${esc(r.ape)}</td><td>${esc(r.nom)}</td>
-      <td>${r.dat ? new Date(r.dat+'T12:00:00').toLocaleDateString(t('dateLoc')) : ''}</td>
+      <td>${r.dat ? new Date(r.dat+'T12:00:00').toLocaleDateString(tg('dateLoc')) : ''}</td>
       <td style="text-align:center">${r.escx?'✗':''}</td></tr>`).join('')}
     </tbody></table>
-    <p style="font-size:7.5pt;color:#7b768e;margin-top:1mm">${t('pd_foot_esc')(state.men)}</p>
+    <p style="font-size:7.5pt;color:#7b768e;margin-top:1mm">${tg('pd_foot_esc')(state.men)}</p>
     <div class="pd-counts">
-      <div class="cc"><span class="l">${t('pd_cnt_y')}</span><span class="v">${state.Y}</span></div>
-      <div class="cc"><span class="l">${t('pd_cnt_men')}</span><span class="v">${state.men}</span></div>
+      <div class="cc"><span class="l">${tg('pd_cnt_y')}</span><span class="v">${state.Y}</span></div>
+      <div class="cc"><span class="l">${tg('pd_cnt_men')}</span><span class="v">${state.men}</span></div>
     </div>
   </div>
 
-  <div class="pd-sec"><h2>${t('pd_C')}</h2>
-    <p style="font-size:9pt;text-align:justify">${t('pd_C_txt')(state.Y)}</p>
+  <div class="pd-sec"><h2>${tg('pd_C')}</h2>
+    <p style="font-size:9pt;text-align:justify">${tg('pd_C_txt')(state.Y)}</p>
   </div>
 
-  <div class="pd-sec"><h2>${t('pd_D')}</h2>
+  <div class="pd-sec"><h2>${tg('pd_D')}</h2>
     ${T.map(x=>`<div class="pd-tarifa${x.t===state.res.t?' sel':''}">
        <div class="bx">${x.t===state.res.t?'✗':''}</div><div class="pr">${x.p}</div><div>${x.c}</div></div>`).join('')}
-    ${state.fora?'<p style="font-size:8.5pt;margin-top:2mm">'+t('pd_fora')+'</p>':''}
+    ${state.fora?'<p style="font-size:8.5pt;margin-top:2mm">'+tg('pd_fora')+'</p>':''}
   </div>
 
   <div class="pd-sec">
-    <div class="pd-decl">${t('pd_decl')}
-    <div style="margin-top:2.5mm;text-align:center;font-weight:600;color:#e15367">${t('pd_imprescindible')}</div></div>
-    <div class="pd-fecha">${t('pd_en')} <b>${esc($('lugar').value)||'________________'}</b>, ${t('pd_a')} ${dataStr}.</div>
+    <div class="pd-decl">${tg('pd_decl')}
+    <div style="margin-top:2.5mm;text-align:center;font-weight:600;color:#e15367">${tg('pd_imprescindible')}</div></div>
+    <div class="pd-fecha">${tg('pd_en')} <b>${esc($('lugar').value)||'________________'}</b>, ${tg('pd_a')} ${dataStr}.</div>
     <div class="pd-firmas">
-      <div>${t('pd_firma_prox')}</div>
-      <div>${t('pd_firma_prox')}</div>
-      <div>${t('pd_firma_fillos')}</div>
+      <div>${tg('pd_firma_prox')}</div>
+      <div>${tg('pd_firma_prox')}</div>
+      <div>${tg('pd_firma_fillos')}</div>
     </div>
   </div>
-  <div class="pd-foot">${t('pd_foot')}</div>`;
+  <div class="pd-foot">${tg('pd_foot')}</div>`;
 }
 $('btnprint').addEventListener('click', ()=>{ buildPrint(); window.print(); });
 calc();
